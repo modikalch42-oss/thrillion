@@ -135,27 +135,36 @@ const RW8=['#060408','#140d10','#261813','#3e2619','#5e3a22','#87552e','#b77c43'
 const RC8=['#05060b','#10131b','#1d2230','#2f3647','#485062','#6a7384','#959dab','#ccd1d8'].map(toI);
 const HILL1=hex('#9cc0dc'),HILL2=hex('#6f9a7c');
 function texR(wx,wy){let t=nz(wx,wy)*.62+nz((wx>>2)+57,wy*2)*.38;const c=nz(wx*2+77,wy*2+33);if(Math.abs(c-.5)<.006)t*=.6;return t}
-function paintBG(t){const cx=Math.round(camX),cy=Math.round(camY),fl=.88+.12*Math.sin(t*.011)*Math.sin(t*.017);
-  const LS=[{x:CX0-26,y:-14,r:200,i:1.5*fl,w:1}];for(let a=500;a<=6500;a+=500){const wx=PX_(a);if(wx>cx-90&&wx<cx+cw+90)LS.push({x:wx,y:gY(wx)-64,r:86,i:1.05*fl,w:1})}
-  if(st.phase!=='results'){const[tx,ty]=torchW();LS.push({x:tx,y:ty,r:104,i:1.15*fl,w:1})}
-  if(st.drop&&st.drop.cx)LS.push({x:st.drop.cx,y:st.drop.cy,r:80,i:.9,w:1});LS.push({x:XM+30,y:gY(XM)-60,r:1700,i:1.35,w:0});
-  const rayK=Math.max(0,Math.min(1,(altOf(cx+cw/2)-5300)/1500));
+const hsh=n=>{n=(n^61)^(n>>>16);n=n+(n<<3);n=n^(n>>>4);n=Math.imul(n,0x27d4eb2d);n=n^(n>>>15);return(n>>>0)/4294967296};
+function spk(p,w,seed){const c=Math.floor(p/w),f=p/w-c,tri=1-Math.abs(f-.5)*2;return Math.pow(tri,1.5)*hsh(c*7919+seed)*(.35+.65*hsh(c*104729+seed*3))}
+const spike=(p,w,seed)=>Math.max(spk(p,w,seed),.65*spk(p+w*.37,w*.46,seed+11),.4*spk(p+w*.71,w*.27,seed+23));
+const LAY=[['#4a3c74','#664a78','#9c6470'],['#382c62','#523c6a','#885a62'],['#271f4c','#422e5a','#744a52'],['#17122e','#2e2040','#5a3638'],['#08060f','#140c14','#24140f']].map(r=>r.map(hex));
+const RIM=hex('#6c5aa8'),RIMW=hex('#e8a060'),DAYP=[hex('#d8d4e8'),hex('#bdb8d6'),hex('#9e98c0'),hex('#7a7498'),hex('#3a3650')];
+function paintBG(t){const cx=Math.round(camX),cy=Math.round(camY),fl=.9+.1*Math.sin(t*.011)*Math.sin(t*.017);
+  const LS=[{x:CX0-26,y:-14,r:190,i:1.4*fl}];for(let a=500;a<=6500;a+=500){const wx=PX_(a);if(wx>cx-90&&wx<cx+cw+90)LS.push({x:wx,y:gY(wx)-64,r:84,i:1.1*fl})}
+  if(st.phase!=='results'){const[tx,ty]=torchW();LS.push({x:tx,y:ty,r:100,i:1.2*fl})}
+  if(st.drop&&st.drop.cx)LS.push({x:st.drop.cx,y:st.drop.cy,r:76,i:1});
+  const rayK=Math.max(0,Math.min(1,(altOf(cx+cw/2)-5400)/1400));
   for(let x=0;x<cw;x++){const wx=cx+x,a=altOf(wx),gy=gY(wx),cl=ceilY(wx),hl=hillY(wx),inCave=wx<XM;
-    const Lc=LS.filter(l=>Math.abs(l.x-wx)<l.r);const fxp=Math.round(cx*.72)+x,mxp=Math.round(cx*.86)+x,gxp=Math.round(cx*1.3)+x;
-    const hF=Math.pow(Math.max(0,nz(mxp>>1,7)-.5),1.5)*700,hC=Math.pow(Math.max(0,nz(mxp>>1,131)-.52),1.4)*520,fgH=inCave?Math.pow(Math.max(0,nz(gxp>>1,211)-.55),1.3)*520:0;
-    const S9=[];if(!inCave||wx>XM-60)for(let k=0;k<=8;k++)S9.push(toI(mixc(SKYT,SKYH,k/8)));const skyTop=gy-ch*1.15;
+    const dayK=Math.pow(Math.max(0,Math.min(1,(a-4900)/2100)),1.4);
+    const P=LAY.map((r,li)=>r.map(c=>toI(mixc(c,DAYP[li],dayK*(li===4?.3:li===3?.45:.85))))),rim=toI(mixc(RIM,[240,236,250],dayK*.7)),rimW=toI(RIMW);
+    const Lc=LS.filter(l=>Math.abs(l.x-wx)<l.r);
+    const p1=Math.round(cx*.5)+x,p2=Math.round(cx*.75)+x,pf=Math.round(cx*1.35)+x;
+    const t1=spike(p1,46,1)*58,b1=spike(p1+999,52,2)*34,t2=spike(p2,64,3)*78,b2=spike(p2+555,70,4)*52,fgB=inCave?spike(pf,96,5)*70:0,fgT=inCave?spike(pf+333,120,6)*46:0;
+    const S9=[];if(!inCave||wx>XM-80)for(let k=0;k<=8;k++)S9.push(toI(mixc(SKYT,SKYH,k/8)));const skyTop=gy-ch*1.15;
     const h1=gy-(46+30*nz((Math.round(cx*.35)+x)>>1,300)),h2=gy-(20+22*nz((Math.round(cx*.6)+x),400)),gI=GRASSD.map(toI);
-    for(let y=0;y<ch;y++){const wy=cy+y,i=y*cw+x,bay=(B4[wy&3][x&3]+.5)/16;let v=-1,dim=1,amb=.12;
-      if(inCave&&y>=ch-fgH){buf[i]=y<ch-fgH+1?RW8[2]:RW8[0];continue}
-      if(wx<BW){const e=BW-wx;v=texR(wx,wy)*(e<3?1.3:Math.max(.3,1-e/40))}
-      else if(wy>=gy){const d=wy-gy;if(inCave||wx<XM+110){v=texR(wx,wy)*(d<1?1.6:d<3?.8:Math.max(.22,1-d/26));if(d<6&&nz(wx*3,wy*3)>.74)v+=.25}else{buf[i]=d===0?gI[3]:d<5?dq(gI,.75-d*.1,wx,wy):dq(EARTH,.95-(d-5)*.03,wx,wy);continue}}
-      else if(wx<XM-40&&wy<cl){const e=cl-wy;v=texR(wx,wy)*(e<1.5?1.7:e<4?.8:Math.max(.2,1-e/24))}
-      else if(wx>=XM-40&&wx<XM+110&&wy<cl&&wy>hl){const e=Math.min(cl-wy,wy-hl);v=texR(wx,wy)*(e<1.5?1.6:Math.max(.25,1-e/24))}
-      else if(inCave&&wy>=cl&&!(wx>XM-70&&bay<(wx-(XM-70))/70)){if(wy>gy-hF||wy<cl+hC){const e=Math.min(Math.abs(wy-(gy-hF)),Math.abs(wy-(cl+hC)));v=texR(mxp,wy)*.78*(e<1.2?1.5:1);dim=.9;amb=.36}else{v=.2+texR(fxp,wy)*.6;dim=.85;amb=.5;if(rayK>0&&((wx+Math.round(wy*1.2))&47)<5)v+=.1*rayK}}
+    for(let y=0;y<ch;y++){const wy=cy+y,i=y*cw+x,bay=(B4[wy&3][x&3]+.5)/16;let li=-1,col=0;
+      if(inCave&&(y>=ch-fgB||y<fgT)){buf[i]=P[4][0];continue}
+      if(wx<BW)li=3;
+      else if(wy>=gy){if(inCave||wx<XM+110){const d=wy-gy;if(d===0){buf[i]=rim;continue}li=3}else{const d=wy-gy;buf[i]=d===0?gI[3]:d<5?dq(gI,.75-d*.1,wx,wy):dq(EARTH,.95-(d-5)*.03,wx,wy);continue}}
+      else if(wx<XM-40&&wy<cl){if(cl-wy<1){buf[i]=rim;continue}li=3}
+      else if(wx>=XM-40&&wx<XM+110&&wy<cl&&wy>hl){li=3}
+      else if(inCave&&wy>=cl&&!(wx>XM-80&&bay<(wx-(XM-80))/80)){li=(wy<cl+t2||wy>gy-b2)?2:(wy<cl+t1||wy>gy-b1)?1:0}
       else{if(wy>h2){buf[i]=dq([toI(mixc(HILL2,[255,255,255],.1)),toI(HILL2),toI(mixc(HILL2,[0,0,0],.2))],(wy-h2)/30,wx,wy);continue}if(wy>h1){buf[i]=toI(mixc(HILL1,SKYH,.25));continue}
         const k=Math.max(0,Math.min(.9999,(wy-skyTop)/(gy-skyTop)))*8,lv=Math.floor(k);buf[i]=(k-lv)>bay&&lv<8?S9[lv+1]:S9[lv];continue}
-      let b=amb,wm=.02,co=amb;for(const l of Lc){const dx=wx-l.x,dy=wy-l.y,d2=dx*dx+dy*dy;if(d2<l.r*l.r){const q=1-Math.sqrt(d2)/l.r,f=q*q*l.i;b+=f;if(l.w)wm+=f;else co+=f}}
-      b*=dim;const val=Math.max(0,Math.min(.999,v*b*1.25)),pal=wm/(wm+co)>bay?RW8:RC8,f=val*7,id=Math.floor(f);buf[i]=pal[Math.min(7,id+((f-id)>bay?1:0))]}}
+      let b=0;for(const l of Lc){const dx=wx-l.x,dy=wy-l.y,d2=dx*dx+dy*dy;if(d2<l.r*l.r){const q=1-Math.sqrt(d2)/l.r;b+=q*q*l.i}}
+      if(li<=1&&rayK>0&&((wx+Math.round(wy*1.25))&55)<6)b+=.45*rayK;
+      const s=b>.72+bay*.2?2:b>.22+bay*.18?1:0;if(li===3&&s===0&&((wy+Math.round(9*Math.sin(wx*.031)+5*Math.sin(wx*.11)))%27===0)&&hsh((wx>>2)*131+(wy>>3))<.55){buf[i]=P[3][1];continue}buf[i]=P[li][s]}}
   g.putImageData(img,0,0)}
 const SIL=[SP.shadow,SP.owl].map(s=>{const c=document.createElement('canvas');c.width=s.width*2;c.height=s.height*2;const q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(s,0,0,c.width,c.height);q.globalCompositeOperation='source-in';q.fillStyle='#07040a';q.fillRect(0,0,c.width,c.height);return c});
 function spr(c,x,y){g.drawImage(c,Math.round(x),Math.round(y))}

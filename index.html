@@ -198,6 +198,91 @@ body.rsl #you{opacity:0!important}
  .dial{width:48px;height:48px}.dial b{width:38px;height:38px;font-size:21px}#ans{height:48px;font-size:22px}.dive{height:48px;padding:0 11px;font-size:13px}
  .mark{font-size:10.5px}.mark.l{left:14px}.mark.r{right:56px}.tl{left:14px;right:56px}.tl span{font-size:10px}.photo::after{display:none}.stub{width:52px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ===== UI refresh: night-glass panels, gold hairlines, quiet type ===== */
+:root{--glass:linear-gradient(180deg,rgba(40,30,72,.9),rgba(20,14,40,.92));--hair:rgba(240,206,120,.32);--gold:#f0ce78;--gold2:#c9993a;--ink:#f4ecdc;--muted:#b3a9c9;--r:14px;--shadow:0 14px 44px rgba(4,2,12,.55),inset 0 1px 0 rgba(255,240,210,.07)}
+#frame{display:none}
+.paper,.bp,.box,.tcard,.dock0,#card,#dock,#pill,.rep,.rs,.hw{background:var(--glass)!important;border:1px solid var(--hair)!important;border-radius:var(--r);box-shadow:var(--shadow)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#top{left:0;right:0;top:0;height:52px;background:linear-gradient(180deg,rgba(16,10,32,.92),rgba(16,10,32,.55))!important;border-bottom:1px solid rgba(240,206,120,.18)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mis{border-right:0!important}.icon{border-left:0!important;border-radius:10px;margin:6px;width:40px}
+.mis small,.prog small,.box small,.pn,.ph,.tries,.meta{font-family:Cinzel,Georgia,serif!important;color:var(--muted)!important;letter-spacing:.22em}
+.mis b{font:italic 400 17px/1.1 "EB Garamond",Georgia,serif;color:var(--ink)}
+.sqs i{border-color:rgba(240,206,120,.55)}
+.hud{top:62px}.box{border-radius:12px;padding:8px 14px 7px;min-width:112px}
+.box b{font:500 28px/1.05 Cinzel,Georgia,serif!important;color:var(--ink)!important;letter-spacing:.02em}.box.s b{color:var(--gold)!important}
+.tcard{padding:26px 24px 22px}.tcard::after{display:none}
+h1{color:var(--gold)!important;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 34px rgba(240,206,120,.35)!important;letter-spacing:.03em}
+.sub{color:#e6d6b0!important}.sub::before,.sub::after{border-color:rgba(240,206,120,.55)!important;max-width:60px}
+.tag{font:italic 400 18px/1.45 "EB Garamond",Georgia,serif!important;color:var(--muted)!important}
+.dock0{bottom:16px;padding:22px 18px 16px;gap:12px}
+.howtag{left:50%;transform:translateX(-50%);top:-15px;border-radius:999px;padding:7px 14px;background:#1c1434!important;border:1px solid var(--hair);font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.2em;color:var(--ink)}
+.howtag b{color:var(--gold)}
+.go{grid-template-columns:1fr}
+.stub{display:none!important}
+.btn,.dive{background:linear-gradient(180deg,#f6d88a,#c9993a)!important;color:#1f1236!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 0 #7d5a1c,0 10px 26px rgba(240,200,110,.22)!important;font:700 clamp(14px,3.6vw,17px)/1 Cinzel,Georgia,serif!important;letter-spacing:.2em!important;animation:none!important;outline:0!important;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn:hover,.dive:hover{filter:brightness(1.07)}.btn:active,.dive:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #7d5a1c,0 6px 16px rgba(240,200,110,.2)!important}
+.dive{font-size:13px!important;padding:0 18px!important}
+.mini{border-radius:12px!important;background:rgba(255,255,255,.04)!important;border:1px solid var(--hair)!important;color:var(--ink)!important;box-shadow:none!important;font:600 12px/1 Cinzel,Georgia,serif!important;letter-spacing:.2em}
+.mini:hover{background:rgba(240,206,120,.1)!important}
+.credit{font:italic 400 14px/1.4 "EB Garamond",Georgia,serif!important;color:#8f84a8!important}
+#card{padding:18px 22px 16px}
+.pn{color:var(--gold)!important;font-size:11px!important}.pn::before{background:var(--gold)!important}
+.pq{font:500 clamp(24px,5.6vw,32px)/1.2 "EB Garamond",Georgia,serif!important;color:var(--ink)!important;margin:10px 0 8px!important}
+.pq::first-letter{float:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;font:inherit!important;color:var(--gold)!important}
+.pq .cur{background:var(--gold)!important;width:2px!important}
+.ph{font-size:10px!important}
+#pill{border-radius:999px!important;font:600 11px/1 Cinzel,Georgia,serif!important;letter-spacing:.18em;color:var(--ink)!important}
+#pill b{color:var(--gold)!important}
+#pill.big{border-radius:16px!important;font:400 clamp(30px,8vw,50px)/1 "Jacquarda Bastarda 9",Cinzel,serif!important;color:var(--gold)!important;letter-spacing:.04em;padding:16px 28px!important}
+#dock{bottom:12px;padding:14px 14px 12px;border-radius:16px}
+.dial{border:0!important;background:conic-gradient(var(--dc,var(--gold)) calc(var(--p,1)*360deg),rgba(255,255,255,.08) 0)!important}
+.dial b{background:#1a1230!important;border:0!important;color:var(--ink)!important;font:600 20px/1 Cinzel,Georgia,serif!important}
+#ans{background:rgba(0,0,0,.28)!important;border:1px solid var(--hair)!important;border-radius:12px!important;padding:0 14px!important;color:var(--ink)!important;font:italic 400 22px/1 "EB Garamond",Georgia,serif!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.3)!important}
+#ans:focus{border-color:var(--gold)!important;background:rgba(0,0,0,.36)!important;box-shadow:0 0 0 3px rgba(240,206,120,.15),inset 0 2px 6px rgba(0,0,0,.3)!important}
+.tbar{border:0!important;height:3px!important;border-radius:3px;background:rgba(255,255,255,.08)!important;overflow:hidden}.tbar i{background:var(--dc,var(--gold))!important}
+#tries i{border-color:rgba(240,206,120,.6)!important}
+.err{border-radius:12px!important;background:rgba(70,18,30,.92)!important;border:1px solid rgba(255,120,120,.45)!important;font:italic 400 17px/1.35 "EB Garamond",Georgia,serif!important;color:#ffe2e2!important;padding:10px 14px 10px 96px!important;box-shadow:var(--shadow)}
+.err::before{color:#ff9a9a!important;font-family:Cinzel,Georgia,serif!important}
+#dock.busy::before{border-radius:999px;background:#1c1434;border-color:var(--hair);color:var(--gold)}
+.tl span{border-radius:999px!important;padding:5px 11px 5px 6px!important;background:rgba(20,14,40,.88)!important;border:1px solid rgba(255,255,255,.14)!important;font:600 10.5px/1 Cinzel,Georgia,serif!important;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.tl span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);margin:0 2px 0 4px}
+.tl.hit span{background:var(--c)!important;color:#1a1230!important}
+.chip{border-radius:999px!important;background:rgba(20,14,40,.9)!important;border:1px solid var(--hair)!important;font:italic 400 21px/1 "EB Garamond",Georgia,serif!important;color:var(--ink)!important;box-shadow:0 6px 20px rgba(0,0,0,.45)!important;padding:7px 16px!important}
+.chip.land{background:var(--c)!important;color:#1a1230!important;border-color:transparent!important}
+.mark{font:italic 400 13px/1 "EB Garamond",Georgia,serif!important;color:#e8dcff!important;border-left-color:rgba(232,220,255,.35)!important}
+.mark.z{font:600 10.5px/1 Cinzel,Georgia,serif!important;color:var(--gold)!important;background:rgba(20,14,40,.78);padding:5px 9px;border-radius:999px;border-left:0!important;text-shadow:none!important}
+#reveal{background:radial-gradient(ellipse at 50% 45%,rgba(10,6,22,.35),rgba(10,6,22,.82) 70%)!important}
+.rep{padding:26px 22px 20px;width:min(420px,92vw)}.rep::before{font-family:Cinzel,Georgia,serif!important;color:var(--muted)!important;left:50%!important;transform:translateX(-50%);top:12px!important;letter-spacing:.3em}
+.photo{width:136px!important;height:136px!important;border-radius:50%!important;border:0!important;margin:14px auto 0!important;background:radial-gradient(circle,color-mix(in srgb,var(--c) 38%,transparent) 0,color-mix(in srgb,var(--c) 10%,transparent) 55%,transparent 70%)!important;box-shadow:none!important}
+.tn{background:none!important;transform:none!important;box-shadow:none!important;color:var(--c)!important;font:400 clamp(30px,8vw,44px)/1 "Jacquarda Bastarda 9",Cinzel,serif!important;letter-spacing:.02em!important;text-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent);margin:8px 0 10px!important;padding:0!important;animation:rise .45s .3s both!important}
+.ra{font:italic 500 clamp(22px,5.4vw,27px)/1.2 "EB Garamond",Georgia,serif!important;color:var(--ink)!important}
+.rp{font:600 13px/1 Cinzel,Georgia,serif!important;letter-spacing:.14em;color:var(--muted)}.rp em{color:var(--c)!important}
+.rf{font:italic 400 16px/1.4 "EB Garamond",Georgia,serif!important;color:var(--muted)!important}
+.rn{font:400 15px/1.35 "EB Garamond",Georgia,serif!important;color:#d8cdea!important;border-top:1px solid rgba(255,255,255,.1)!important}
+#nx{border-radius:12px!important}
+#results{background:rgba(10,6,22,.7)!important}
+.rs{padding:26px 22px 22px}
+.rh{color:var(--gold)!important;font-family:Cinzel,Georgia,serif!important}
+.rd{border:0!important;font:500 clamp(58px,17vw,96px)/.95 Cinzel,Georgia,serif!important;color:var(--ink)!important}
+.rd small{color:var(--muted)!important}
+.rz{font:italic 400 18px/1.4 "EB Garamond",Georgia,serif!important;color:var(--muted)!important}.rz b{color:var(--gold)!important}
+.rsc{font:600 18px/1 Cinzel,Georgia,serif!important;color:var(--gold)!important}
+.sq i{border-radius:5px;box-shadow:0 0 12px var(--c)!important}
+.list{border-top:0!important;gap:8px;display:grid}
+.it{border:1px solid rgba(255,255,255,.07)!important;border-radius:12px;background:rgba(255,255,255,.035)!important;padding:12px 14px!important}
+.it .n{font:500 18px/1 Cinzel,Georgia,serif!important;color:var(--muted)!important}
+.it .q{color:var(--muted)!important;font:400 14px/1.35 "EB Garamond",Georgia,serif!important}
+.it .y{font:italic 500 19px/1.2 "EB Garamond",Georgia,serif!important;color:var(--ink)!important}
+.it .dp{color:#8f84a8!important;font:400 14px/1.3 "EB Garamond",Georgia,serif!important}
+.it .t{color:var(--c)!important;font-family:Cinzel,Georgia,serif!important}
+.it .t .ti{border-radius:10px!important;border:0!important;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)!important}
+.rs .row .btn.alt{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--hair)!important;box-shadow:none!important;text-shadow:none}
+.fine{font:italic 400 15px/1.5 "EB Garamond",Georgia,serif!important;color:#8f84a8!important}
+.hw{font:400 16px/1.55 "EB Garamond",Georgia,serif!important;color:#e2d8f0!important}
+.hw h2{color:var(--gold)!important;font:400 30px/1 "Jacquarda Bastarda 9",Cinzel,serif!important}
+.hw code{border-radius:6px;border-color:var(--hair)!important;color:var(--gold)!important;background:rgba(0,0,0,.25)}
+.tiers>span:nth-child(3n+1){border-radius:10px!important;border:0!important;background:rgba(255,255,255,.05)!important}
+.tiers b{font-family:Cinzel,Georgia,serif!important}.tiers span:nth-child(3n){font-family:Cinzel,Georgia,serif!important;font-size:16px!important}
+@media (max-width:600px){.hud{top:58px;padding:0 10px}.box{min-width:92px;padding:6px 11px 5px}.box b{font-size:22px!important}#card{top:116px}.err{padding-left:14px!important;padding-top:28px!important}.err::before{top:12px;margin-top:0}}
 </style>
 </head>
 <body>
