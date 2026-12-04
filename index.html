@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=overlays-content">
 <title>Thrillion · the daily ascent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 /* Thrillion UI: clean and minimal. Bold white type floating over the pixel cave, one input bar, no panels. */
 :root{color-scheme:dark;--dim:rgba(255,255,255,.62);--acc:#ffc94a;--bad:#ff6b6b;--ink:#1a1030;--sh:0 2px 0 rgba(10,5,25,.5),0 2px 16px rgba(10,5,25,.6)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:#140e26;color:#fff;font:500 16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;text-shadow:var(--sh)}
 body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,8,26,.72),rgba(12,8,26,0) 40%),linear-gradient(0deg,rgba(12,8,26,.6),rgba(12,8,26,0) 24%)}
 button{font:inherit;color:inherit;cursor:pointer;text-shadow:inherit}
@@ -84,7 +84,7 @@ h1{margin:0;font:800 clamp(56px,15vw,108px)/.95 Rubik,sans-serif;letter-spacing:
 .pq .cur{display:inline-block;width:3px;height:.85em;background:var(--acc);vertical-align:-.08em;margin-left:3px;animation:blink .6s steps(2) infinite}
 .ph{font:500 14px/1.4 Rubik,sans-serif;color:var(--dim)}
 #pill{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:12;display:none;white-space:nowrap;font:600 15px/1 Rubik,sans-serif;color:rgba(255,255,255,.86)}
-#pill.on{display:block}#pill b{display:inline-block;color:var(--acc);font-weight:800;animation:popn .4s}
+#pill.on{display:block}#pill:not(.big) b{font-size:34px}#pill b{display:inline-block;color:var(--acc);font-weight:800;animation:popn .4s}
 #pill.big{bottom:auto!important;top:40%;font:800 clamp(60px,17vw,120px)/1 Rubik,sans-serif;letter-spacing:-.04em;color:#fff;animation:stamp .3s cubic-bezier(.2,1.6,.4,1)}
 @keyframes stamp{from{transform:translateX(-50%) scale(1.6);opacity:0}}
 /* answer bar */
@@ -120,7 +120,7 @@ body.rv #lines,body.rv .mark,body.rv .rl{opacity:0;transition:opacity .3s}
 .btn:focus-visible{outline:none;box-shadow:0 6px 0 rgba(0,0,0,.28),0 0 0 4px rgba(255,201,74,.45)}#nx:focus,#nx:focus-visible{outline:none;box-shadow:0 6px 0 rgba(0,0,0,.28),0 14px 34px rgba(0,0,0,.35)}
 body.ttl .mark,body.ttl .rl{opacity:0}.mark,.rl{transition:opacity .6s}
 .rep{width:min(440px,92vw);text-align:center}
-.rep::before{content:"Question " attr(data-n);display:block;font:700 12px/1 Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rep::before{content:none;display:block;font:700 12px/1 Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .photo{width:128px;height:128px;margin:10px auto 0;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 34%,transparent),transparent 68%)}
 .photo img{image-rendering:pixelated;filter:drop-shadow(0 0 10px var(--c))}
 #reveal.on .photo img{animation:crin .55s .1s cubic-bezier(.3,1.6,.5,1) both}@keyframes crin{from{transform:scale(0) rotate(-20deg);opacity:0}}
@@ -173,6 +173,13 @@ body:has(#results.on) .hud{display:none}
  .hud{top:56px;padding:0 14px}.box b{font-size:26px}#card{top:112px}
  .dial{width:42px;height:42px}.dial b{width:34px;height:34px;font-size:15px}#ans{height:42px;font-size:18px}.dive{height:42px;padding:0 16px;font-size:15px}
  .mark{font-size:10.5px}.tl span{font-size:11px}}
+.mis,.prog small,.box small,.pn,.ph,.mark,.rl,.rf{display:none!important}
+#top{grid-template-columns:40px 1fr 40px}#top::before{content:""}
+.box.s b::after{content:" pts";font-size:.42em;font-weight:700;color:var(--dim);letter-spacing:0}
+.tag{font-size:17px;color:var(--dim);max-width:none;margin-top:12px}
+#card{top:110px}@media (max-width:600px){#card{top:96px}}
+.rd{margin-top:0}
+.it .dp::before{content:"↑ ";color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -197,14 +204,12 @@ body:has(#results.on) .hud{display:none}
 <section id="title" class="scr on" aria-label="Start">
   <div class="tcard">
     <h1>Thrillion</h1>
-    <div class="sub">THE DAILY ASCENT</div>
-    <div class="tag">Seven A-level theology questions. One answer each. The rarer it is, the further you get out of the cave.</div>
+        <div class="tag">Seven questions. Rarer answers go further.</div>
   </div>
   <div class="dock0" id="dock0">
     <button class="howtag" id="howbtn">How to play</button>
-    <div class="go"><button class="btn" id="go">Begin the ascent</button><span class="stub" id="stub">DIES 1</span></div>
-    <div class="row"><button class="mini" id="unl">Unlimited ∞</button><span class="meta" id="bestm">BEST —</span></div>
-    <div class="credit">OCR Religious Studies edition · inspired by Krillion</div>
+    <div class="go"><button class="btn" id="go">Play</button><span class="stub" id="stub">DIES 1</span></div>
+    <div class="row"><button class="mini" id="unl">Unlimited</button><span class="meta" id="bestm">BEST —</span></div>
   </div>
 </section>
 
@@ -223,7 +228,7 @@ body:has(#results.on) .hud{display:none}
     <button class="dive" id="divebtn">Go →</button>
   </div>
   <div class="tbar"><i id="bar"></i></div>
-  <div class="tries"><span>wrong answers</span><span id="tries"></span></div>
+  <div class="tries"><span id="tries"></span></div>
 </form>
 
 <section id="reveal" class="scr" aria-live="polite"></section>

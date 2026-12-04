@@ -251,13 +251,13 @@ function makeDive(seed){const r=rng(seed);return shuf(WORD,r).slice(0,7).map(p=>
 const zone=a=>a<300?'still beside the fire':a<2000?'on the steep, rough ascent':a<5000?'deep in the dark passage':a<7000?'where daylight leaks in':'out into the full light of the sun';
 const km=a=>Math.round(a).toLocaleString()+' m';
 const T0=today();$('#diveno').textContent=`DAY ${T0.no}`;$('#stub').textContent=`DIES ${T0.no}`;$('#mdate').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'});
-function paintBest(){const b=ls.get('thrillion:best');$('#bestm').textContent=b?`BEST ${b} PTS`:'BEST —'}paintBest();
+function paintBest(){const b=ls.get('thrillion:best');$('#bestm').textContent=b?`Best ${b}`:''}paintBest();
 $('#tierkey').innerHTML=TIERS.map((t,i)=>`<span>${timg(i,Math.min(TS[i].width*2,46))}</span><b style="color:${t.k}">${t.n.toUpperCase()}</b><span style="color:${t.k}">${t.p}</span>`).join('');
 function show(id){document.body.classList.toggle('rv',id==='#reveal'||id==='#results');document.body.classList.toggle('ttl',id==='#title'||id==='#how');for(const s of ['#title','#reveal','#results','#how'])$(s).classList.toggle('on',s===id);if(id==='#title')$('#hud').hidden=true}
 function popBox(id){const b=$(id).parentElement;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function hud(){$('#sqs').innerHTML=st.dive.map((_,i)=>{const r=st.res[i];return `<i class="${i===st.i&&!r?'cur':''}" style="${r?`background:${r.t<0?'#2a2f45':TIERS[r.t].c};box-shadow:0 0 6px ${r.t<0?'transparent':TIERS[r.t].c}`:''}"></i>`}).join('');$('#pl').textContent=!st.dive.length?'SEVEN QUESTIONS':st.i<7?`QUESTION ${st.i+1} OF 7`:'ASCENT COMPLETE'}
-function drawLines(){lines.innerHTML=TIERS.map((t,i)=>{const wx=PX_(st.alt+t.p*10),g0=gY(Math.round(wx)),top=g0-(92+(i%3)*26);return `<div class="tl" style="left:${wx*PX}px;top:${top*PX}px;height:${(g0-top)*PX}px;--c:${t.c}"><span>${timg(i,Math.min(tw(i)*1.6,32))}${t.n.toUpperCase()} · ${t.p}</span></div>`}).join('')}
-function setDailyBtn(){$('#go').textContent=ls.get('thrillion:'+today().key)?'Today’s record':'Begin the ascent'}
+function drawLines(){lines.innerHTML=TIERS.map((t,i)=>{const wx=PX_(st.alt+t.p*10),g0=gY(Math.round(wx)),top=g0-(92+(i%3)*26);return `<div class="tl" style="left:${wx*PX}px;top:${top*PX}px;height:${(g0-top)*PX}px;--c:${t.c}"><span>${timg(i,Math.min(tw(i)*1.6,32))}${t.n} <b style="opacity:.7">${t.p}</b></span></div>`}).join('')}
+function setDailyBtn(){$('#go').textContent=ls.get('thrillion:'+today().key)?'Today’s result':'Play'}
 
 function start(mode){AU.init();AU.click();st.mode=mode;let seed;clearTimeout(st.tm);clearInterval(st.iv);
   if(mode==='daily'){const t=today(),done=ls.get('thrillion:'+t.key);st.no=t.no;st.dive=makeDive(+t.key);if(done){st.res=done.res;st.score=done.score;st.alt=done.depth;st.dispA=st.alt;st.dispS=st.score;st.phase='results';aim(true);results();return}seed=+t.key}
@@ -272,8 +272,8 @@ function nextPrompt(){const {p}=st.dive[st.i];st.phase='count';show(null);$('#hu
   $('#keys').innerHTML=p.w?'':['π','√','^','/','(',')','!','e'].map(k=>`<button type="button" data-k="${k}" aria-label="insert ${k}">${k}</button>`).join('');$('#keys').classList.toggle('on',!p.w);
   const card=$('#card');card.classList.remove('on','out');void card.offsetWidth;card.classList.add('on');$('#dock').classList.remove('on');$('#err').classList.remove('on');
   aim();
-  let n=3;const pill=$('#pill');pill.className='on';pill.innerHTML=`eyes adjusting · the clock starts in <b>${n}</b>`;AU.tick();
-  clearInterval(st.iv);st.iv=setInterval(()=>{n--;if(n>0){pill.innerHTML=`eyes adjusting · the clock starts in <b>${n}</b>`;AU.tick();return}clearInterval(st.iv);pill.className='';openDock()},850)}
+  let n=3;const pill=$('#pill');pill.className='on';pill.innerHTML=`<b>${n}</b>`;AU.tick();
+  clearInterval(st.iv);st.iv=setInterval(()=>{n--;if(n>0){pill.innerHTML=`<b>${n}</b>`;AU.tick();return}clearInterval(st.iv);pill.className='';openDock()},850)}
 function typeQ(q){const el=$('#pq');clearInterval(st.tw);let i=0;el.innerHTML='<span></span><i class="cur"></i>';const sp=el.firstChild;st.tw=setInterval(()=>{i++;sp.textContent=q.slice(0,i);if(i%3===0)AU.t(1200+Math.random()*300,.02,'square',.012);if(i>=q.length){clearInterval(st.tw);setTimeout(()=>{const c=el.querySelector('.cur');c&&c.remove()},900)}},18)}
 function openDock(){st.phase='answer';st.tries=0;st.res3=false;paintTries();$('#dock').classList.remove('busy');const a=$('#ans');a.value='';a.disabled=false;$('#divebtn').disabled=false;$('#dock').classList.add('on');a.focus({preventScroll:true});st.end=performance.now()+25000;st.lastS=25;AU.go()}
 function timeout(){if(st.phase!=='answer')return;const v=$('#ans').value;if(v.trim()){const r=judge(st.dive[st.i].p,v);if(r.ok)return accept(r)}st.res3=false;accept(null)}
@@ -294,24 +294,24 @@ function land(d){st.phase='land';const T=TIERS[d.tier],l=lines.children[d.tier];
   burst(d.x1,ly,40,T.c,60);swirl={t0:performance.now(),tier:d.tier,x:d.x1,y:ly};AU.land(d.tier);
   st.alt+=T.p*10;st.score+=T.p;hud();popBox('#hs');popBox('#hd');shake=10;rings.push({x:d.x1,y:ly,t0:performance.now(),c:T.c});setTimeout(reveal,1350)}
 function reveal(){st.phase='reveal';aim();lines.querySelectorAll('.chip').forEach(c=>c.remove());const r=st.res[st.i],{p,deepPick}=st.dive[st.i],last=st.i===6,T=r.t<0?null:TIERS[r.t];hud();
-  const dj=judge(p,deepPick);st.res[st.i].deep=deepPick+(dj.ok?` · ${TIERS[dj.t].n}`:'');
+  const dj=judge(p,deepPick);st.res[st.i].deep=deepPick;
   const big=i=>{const c=TS[i],k=Math.min(5,104/c.width,84/c.height);return timg(i,c.width*k)};const note=r.note&&r.note.replace(/\s/g,'')!==r.a.replace(/\s/g,'')?r.note:'';
-  $('#reveal').innerHTML=(T?`<div class="rep paper" data-n="${st.i+1}" style="--c:${T.c};--k:${T.k}"><div class="photo">${big(r.t)}</div><div class="tn">${T.n.toUpperCase()}</div><div class="ra st" style="animation-delay:.55s">“${esc(r.a)}”</div><div class="rp st" style="animation-delay:.7s"><em>+<b id="ptsUp">0</b> PTS</em> · walk ${T.p*10} m</div><div class="rf st" style="animation-delay:.85s">${T.l}</div>${note?`<div class="rn st" style="animation-delay:1s">${esc(note)}</div>`:''}</div>`
-    :`<div class="rep paper" data-n="${st.i+1}" style="--c:#8aa0c0;--k:#8aa0c0"><div class="tn">NO ASCENT</div><div class="rp"><em>+0 PTS</em> · ${st.res3?'three wrong answers':'the torch went out'}</div><div class="rf">A higher pick was waiting: <b>${esc(deepPick)}</b></div></div>`)+`<button class="btn" id="nx">${last?'See the record':'Walk on →'}</button>`;
+  $('#reveal').innerHTML=(T?`<div class="rep paper" data-n="${st.i+1}" style="--c:${T.c};--k:${T.k}"><div class="photo">${big(r.t)}</div><div class="tn">${T.n.toUpperCase()}</div><div class="ra st" style="animation-delay:.55s">“${esc(r.a)}”</div><div class="rp st" style="animation-delay:.7s"><em>+<b id="ptsUp">0</b></em></div></div>`
+    :`<div class="rep paper" data-n="${st.i+1}" style="--c:#8aa0c0;--k:#8aa0c0"><div class="tn">No ascent</div><div class="rp">${st.res3?'Three wrong answers':'Out of time'}</div><div class="rn">Could have had: <b>${esc(deepPick)}</b></div></div>`)+`<button class="btn" id="nx">${last?'See the record':'Walk on →'}</button>`;
   show('#reveal');$('#hud').hidden=false;if(T){const el=$('#ptsUp');let v=0;const iv=setInterval(()=>{v=Math.min(T.p,v+Math.ceil(T.p/12));el.textContent=v;if(v>=T.p)clearInterval(iv)},40)}const nx=$('#nx');nx.classList.add('st');nx.style.animationDelay='1.1s';setTimeout(()=>nx.focus({preventScroll:true}),50);
   nx.onclick=()=>{AU.click();lines.innerHTML='';if(last)finish();else{st.i++;nextPrompt()}}}
 function finish(){if(st.mode==='daily'){const t=today();ls.set('thrillion:'+t.key,{res:st.res,score:st.score,depth:st.alt});setDailyBtn()}st.phase='results';results()}
 function shareText(){return `THRILLION ${st.mode==='daily'?'#'+st.no:'∞ '+st.no}\n${st.res.map(r=>r.t<0?'⬛':TIERS[r.t].sq).join('')}\n${st.score} pts · ${km(st.alt)} · ${zone(st.alt)}`}
 function results(){st.phase='results';st.i=7;lines.innerHTML='';show('#results');$('#hud').hidden=false;hud();aim();
   const best=Math.max(st.score,ls.get('thrillion:best')||0);ls.set('thrillion:best',best);
-  $('#results').innerHTML=`<div class="rs paper"><div class="rh">${st.mode==='daily'?`DAY ${st.no} · RECORDED`:`UNLIMITED ASCENT ${st.no} · RECORDED`}</div>
-    <div class="rd">${Math.round(st.alt).toLocaleString()}<small> m</small></div><div class="rz">you reached <b>${zone(st.alt)}</b></div>
-    <div class="rsc">${st.score} PTS</div>
+  $('#results').innerHTML=`<div class="rs paper">
+    <div class="rd">${Math.round(st.alt).toLocaleString()}<small> m</small></div>
+    <div class="rsc">${st.score} pts</div>
     <div class="sq">${st.res.map((r,i)=>`<i style="--c:${r.t<0?'#2a2f45':TIERS[r.t].c};animation-delay:${.2+i*.07}s"></i>`).join('')}</div>
-    <ol class="list">${st.res.map((r,i)=>{const T=r.t<0?null:TIERS[r.t];return `<li class="it" style="--c:${T?T.c:'#4a5570'};--k:${T?T.k:'#6d6a5e'};animation-delay:${.35+i*.08}s"><span class="n">${i+1}</span><div><div class="q">${esc(r.q)}</div><div class="y">${T?`“${esc(r.a)}”`:'—'}</div>${r.deep?`<div class="dp">higher: ${esc(r.deep)}</div>`:''}</div><div class="t">${T?`<span class="ti">${timg(r.t,Math.min(TS[r.t].width*2,44))}</span>`:''}${T?`${T.n.toUpperCase()}<br>${T.p}`:'NO ASCENT'}</div></li>`}).join('')}</ol>
-    <div class="row"><button class="btn" id="cp">Copy result</button><button class="btn alt" id="again">Walk again ∞</button></div>
-    <div class="row r2"><button class="mini" id="up">▼ BACK TO THE CAVE</button><span class="meta">BEST ${best} PTS</span></div>
-    <div class="fine">${st.mode==='daily'?'A new ascent appears at midnight. Unlimited climbs never run out.':'Every unlimited climb is a fresh draw of seven questions.'}</div></div>`;
+    <ol class="list">${st.res.map((r,i)=>{const T=r.t<0?null:TIERS[r.t];return `<li class="it" style="--c:${T?T.c:'#4a5570'};--k:${T?T.k:'#6d6a5e'};animation-delay:${.35+i*.08}s"><span class="n">${i+1}</span><div><div class="q">${esc(r.q)}</div><div class="y">${T?`“${esc(r.a)}”`:'—'}</div>${r.deep?`<div class="dp">${esc(r.deep)}</div>`:''}</div><div class="t">${T?`<span class="ti">${timg(r.t,Math.min(TS[r.t].width*2,44))}</span>`:''}${T?`${T.n}<br>${T.p}`:'—'}</div></li>`}).join('')}</ol>
+    <div class="row"><button class="btn" id="cp">Copy result</button><button class="btn alt" id="again">Play again</button></div>
+    <div class="row r2"><button class="mini" id="up">Home</button><span class="meta">Best ${best}</span></div>
+    </div>`;
   $('#results').scrollTop=0;
   $('#cp').onclick=async e=>{AU.click();const t=shareText(),b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');b.textContent='Copied ✓'}catch(x){b.textContent='Copy failed'}ta.remove()}};
   $('#again').onclick=()=>start('unlimited');$('#up').onclick=home}
@@ -323,8 +323,8 @@ $('#dock').addEventListener('submit',submit);
 $('#keys').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();const a=$('#ans');if(a.disabled)return;const s=a.selectionStart??a.value.length,en=a.selectionEnd??s;a.value=a.value.slice(0,s)+b.dataset.k+a.value.slice(en);a.setSelectionRange(s+b.dataset.k.length,s+b.dataset.k.length);a.focus({preventScroll:true});AU.click()});
 $('#ans').addEventListener('input',()=>$('#err').classList.remove('on'));
 addEventListener('keydown',e=>{if(e.key==='Enter'&&st.phase==='reveal'&&document.activeElement!==$('#nx')){e.preventDefault();$('#nx').click()}});
-if(window.visualViewport){const vv=window.visualViewport,fix=()=>{const off=Math.max(0,innerHeight-vv.height-vv.offsetTop);$('#dock').style.bottom=(16+off)+'px';$('#pill').style.bottom=(30+off)+'px'};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
+if(window.visualViewport){const vv=window.visualViewport,fix=()=>{if(scrollY||document.documentElement.scrollTop)scrollTo(0,0);const off=Math.max(0,Math.min(lh,innerHeight)-vv.height-vv.offsetTop);$('#dock').style.bottom=(16+off)+'px';$('#pill').style.bottom=(30+off)+'px'};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}
+let rt,lw=innerWidth,lh=innerHeight;const kbUp=()=>innerWidth===lw&&innerHeight<lh&&(document.activeElement&&document.activeElement.tagName==='INPUT'||$('#dock').classList.contains('on'));const relayout=()=>{if(kbUp())return;lw=innerWidth;lh=innerHeight;layout()};addEventListener('resize',()=>{if(kbUp())return;clearTimeout(rt);rt=setTimeout(relayout,120)});
 layout();show('#title');aim(true);setDailyBtn();requestAnimationFrame(loop);
-document.fonts&&document.fonts.ready.then(()=>{layout()});
+document.fonts&&document.fonts.ready.then(relayout);
 
