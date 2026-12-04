@@ -19,7 +19,7 @@ This repo is served at https://modikalch42-oss.github.io/thrillion/ (Settings �
 1. Push this folder to a GitHub repo.
 2. On vercel.com, choose **Add New → Project** and import the repo. No build settings are needed.
 3. In **Settings → Environment Variables**, add `ANTHROPIC_API_KEY` with a key from console.anthropic.com.
-   Optional: `MATHILLION_MODEL` to use a different model (default `claude-haiku-5-5`).
+   Optional: `THRILLION_MODEL` to use a different model (default `claude-haiku-5-5`).
 4. Deploy.
 
 Without the key the game still works fully; it just skips the AI judge and relies on its own answer lists.

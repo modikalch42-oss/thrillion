@@ -1,5 +1,5 @@
-// Vercel serverless function: the AI judge for Mathillion.
-// Needs the environment variable ANTHROPIC_API_KEY. Optional: MATHILLION_MODEL (default claude-haiku-5-5).
+// Vercel serverless function: the AI judge for Thrillion.
+// Needs the environment variable ANTHROPIC_API_KEY. Optional: THRILLION_MODEL (default claude-haiku-5-5).
 const { aiPrompt } = require('../engine.js');
 
 const hits = new Map(); // best-effort per-instance rate limit
@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: process.env.MATHILLION_MODEL || 'claude-haiku-5-5',
+        model: process.env.THRILLION_MODEL || 'claude-haiku-5-5',
         max_tokens: 200,
         messages: [{ role: 'user', content: prompt }],
       }),

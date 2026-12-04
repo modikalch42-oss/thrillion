@@ -1,8 +1,8 @@
 {
-  "name": "mathillion",
+  "name": "thrillion",
   "version": "1.0.0",
   "private": true,
-  "description": "A daily maths trivia launch game: rarer correct answers fly higher.",
+  "description": "A daily A-level theology trivia game: rarer correct answers walk you further out of Plato's cave.",
   "engines": { "node": ">=18" },
   "scripts": {
     "dev": "vercel dev"
