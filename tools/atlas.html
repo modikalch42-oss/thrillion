@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Thrillion atlas</title>
+<body style="margin:0;background:#3a3040">
+<canvas id="c" style="image-rendering:pixelated"></canvas>
+<script src="../js/font.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/art.js"></script>
+<script>
+var a = ART.build(THR.TIERS), c = document.getElementById("c"), g = c.getContext("2d");
+var z = +(new URLSearchParams(location.search).get("z") || 4), y0 = +(new URLSearchParams(location.search).get("y") || 0), h = +(new URLSearchParams(location.search).get("h") || 140);
+c.width = 1024 * z; c.height = h * z; g.imageSmoothingEnabled = false;
+var x0 = +(new URLSearchParams(location.search).get("x") || 0), w = +(new URLSearchParams(location.search).get("w") || 1024);
+c.width = w * z;
+g.imageSmoothingEnabled = false;
+g.fillStyle = "#3a3040"; g.fillRect(0, 0, c.width, c.height);
+g.drawImage(a.canvas, x0, y0, w, h, 0, 0, w * z, h * z);
+var save = new URLSearchParams(location.search).get("save");
+if (save) c.toBlob(function (b) { fetch("/__shot/" + save + ".png", { method: "PUT", body: b }); });
+</script>

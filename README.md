@@ -1,36 +1,76 @@
-# Mathillion · the daily launch
+# Thrillion
 
-A daily maths trivia game. Seven prompts, 25 seconds each, and the rarer your correct answer, the higher your rocket flies.
+A daily trivia game for OCR A-level Religious Studies (H573). Each run asks seven "Name a…" questions from philosophy of religion, ethics and developments in Christian thought. You have 25 seconds and three tries for each one, and the rarer your correct answer, the more it scores.
 
-## Files
+The scoring is drawn as Plato's cave. A freed prisoner starts beside the fire and the wall of shadows, and every right answer is thrown ahead of him with his torch; he walks to wherever it lands. One point is ten metres. The cave mouth is at 6,600 m, so a run of rarest answers brings him out into the sun.
 
-- `index.html` — the page (styles and layout)
-- `engine.js` — the maths checker, all the questions and answer tiers, and the prompts sent to the AI judge
-- `game.js` — the pixel stage, animations, sound and game flow
-- `api/judge.js` — a serverless function that asks Claude Haiku about answers the game doesn't already know (typos, unusual names, numbers written in words)
-- `make_artifact.py` — rebuilds `mathillion-single.html`, a one-file version for Claude artifacts
+| Tier | Points | Distance |
+| --- | --- | --- |
+| Shadow | 10 | 100 m |
+| Too Clever | 15 | 150 m |
+| Firelight | 30 | 300 m |
+| Rare | 60 | 600 m |
+| Illumination | 85 | 850 m |
+| One in a Thrillion | 100 | 1,000 m |
 
-## GitHub Pages
+"Too Clever" is for the clever picks that lots of players think of.
 
-This repo is served at https://modikalch42-oss.github.io/thrillion/ (Settings → Pages → Deploy from branch → `main`, `/ (root)`). Pages only serves static files, so the Claude judge is switched off there and the game uses its own answer lists and typo matching.
+There are two modes. **Daily** gives everyone the same seven questions each day (day 1 was 1 December 2026), and **Unlimited** deals a random set from all three papers or from the one you're revising. After a run, each question opens to show every accepted answer by tier, which makes the results screen a revision list. Results, stats, your streak, your best score and the sound setting are kept in the browser's local storage.
 
-## Deploy on Vercel (with the Claude judge)
+Along the way the cave changes: the fire and the wall of shadows, the steep ascent, a crystal grotto, a still lake crossed by a bridge, a wood of glowing mushrooms, a hall of statues of the objects from the shadow play, then the daylight near the mouth. The prisoner's torch burns down with the clock and goes out if time runs out. Every Rare answer or better frees one of the four prisoners by the fire, who then follows him out, and every right answer you give is kept in your Library.
 
-1. Push this folder to a GitHub repo.
-2. On vercel.com, choose **Add New → Project** and import the repo. No build settings are needed.
-3. In **Settings → Environment Variables**, add `ANTHROPIC_API_KEY` with a key from console.anthropic.com.
-   Optional: `THRILLION_MODEL` to use a different model (default `claude-haiku-5-5`).
-4. Deploy.
+## Running it
 
-Without the key the game still works fully; it just skips the AI judge and relies on its own answer lists.
+It is a static site with no build step. Serve the folder with any static server and open it:
 
-## Run locally
+```
+npx serve .
+```
 
-- Game only: `python3 -m http.server` in this folder, then open http://localhost:8000
-- With the AI judge: `npm i -g vercel`, then `ANTHROPIC_API_KEY=... vercel dev`
+Opening `index.html` straight from disk also works, apart from the AI judge. The game needs WebGL 2, which every current browser has.
 
-## Costs and safety
+`?test=1` shortens every pause, which helps when checking a full run.
 
-The API key stays on the server. Each AI check is one short Haiku call (about 600 tokens in, 50 out). Answers are cached in each player's browser, and the function rate-limits each visitor to 30 checks a minute. Set a monthly spend limit in the Anthropic console before sharing the link widely.
+## How it is made
 
-A fan-made maths edition inspired by Krillion.
+| File | What it does |
+| --- | --- |
+| `js/data.js` | The question bank: one line per question, answers grouped by tier, plus common wrong answers with a short reason |
+| `js/engine.js` | Answer matching (spelling slips, other names, "which one?" for ambiguous names), the daily schedule and the AI prompt. Runs in the browser and in Node |
+| `js/art.js` | Draws every sprite in code into one texture: the prisoner, puppets, fire, plants, icons and the pixel font |
+| `js/world.js` | Builds the cave as height maps for five parallax layers, and places props and lights along the way |
+| `js/gfx.js` | The WebGL 2 renderer: stepped three-tone lighting, light shafts and glows, drawn at low resolution and scaled up with crisp pixels |
+| `js/audio.js` | Sound effects and the background tune, synthesised live with Web Audio |
+| `js/game.js` | The game itself: questions, timer, flights, camera, results and sharing |
+| `api/judge.js` | The AI judge, a Vercel serverless function |
+
+### Adding questions
+
+Each entry in `js/data.js` is:
+
+```
+["P", 0, "Name a ...", ["tier 0", "tier 1", "tier 2", "tier 3", "tier 4", "tier 5"], "wrong answers"]
+```
+
+The first field is the paper (P, E or D) and the second is 1 for short-list questions such as "Name one of Aristotle's four causes", which only come up every other day. Inside a tier, separate answers with `;` and other names for the same answer with `/`, for example `Thomas Aquinas/Aquinas/St Thomas`. Wrong answers are written as `Name/other name:reason;...`.
+
+Run the tests after editing:
+
+```
+npm test
+```
+
+They check that every spelling resolves to its own answer, that wrong answers give their reason, and that the daily schedule stays varied.
+
+## The AI judge
+
+When an answer is not in the bank, the game can ask Claude whether it is right and how rare it is. On the deployed site this goes through `api/judge.js`, which needs one environment variable in the Vercel project settings:
+
+- `ANTHROPIC_API_KEY`: your key. It must only ever live in Vercel's environment variables, never in the client code.
+- `THRILLION_MODEL` (optional): the model to use. The default is `claude-haiku-5-5`.
+
+Without the key the endpoint answers 503 and the game quietly sticks to its own bank. Verdicts are cached in each player's browser, so the same answer is only judged once.
+
+## Deploying
+
+Pushing to `main` updates both sites: GitHub Pages serves the static game, and Vercel serves the game plus the judge.
