@@ -89,4 +89,4 @@ Without the key the endpoint answers 503 and the game sticks to its own bank. Ve
 
 ## Deploying
 
-Pushing to `main` updates both sites. GitHub Pages serves the static game, and Vercel serves the game plus the judge.
+Pushing to `main` updates the live site on Vercel, which serves the game and the judge. The game is plain static files, so it also runs on any other host, without the judge.

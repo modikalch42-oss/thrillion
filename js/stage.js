@@ -6,7 +6,7 @@ var STAGE = (function () {
   var ready = false, canvas, css = { w: 390, h: 844 }, dpr = 1, SC = 2, quality = 1;
   var CALM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var T = 0, m, e, so, sh, wa;
-  var cam = { x: -104, y: 120, zoom: 1, shake: 0, feet: 200, side: 0, snap: true, sx: 0, sy: 0 };
+  var cam = { x: -104, y: 120, zoom: 1, shake: 0, feet: 200, side: 0, room: 0, snap: true, sx: 0, sy: 0 };
   var hero = PEOPLE.make(PEOPLE.HERO, 0), crowd = [], followers = [];
   var st = { mode: "title", fuel: 1, dark: 0, want: 0, lamps: [], spark: null, rival: 0, target: 0, fly: null, crossed: false, white: 0, flash: [1, 1, 1, 0], flashK: 0, after: null, frozen: false, planted: null };
   var parts = [], rings = [], beams = null, bats = [], timers = [];
@@ -140,10 +140,11 @@ var STAGE = (function () {
     var vW = css.w / SC, wide = vW > 300, tz = 1;
     if (st.mode === "title") { x = wide ? -78 : -106; look = 0; } else if (s || st.fly) { var span = s ? s.x1 - s.x0 : st.fly.to - st.fly.from; tz = 1 - Math.min(0.2, span / 3600); }
     if (st.mode === "end") look = 0.02;
-    cam.zoom += (tz - cam.zoom) * (1 - Math.exp(-dt * 2.4));
+    if (cam.room) tz *= Math.max(0.5, Math.min(1, cam.room / 68 / SC)); // his torch reaches 68 units up
+    cam.zoom = cam.snap ? tz : cam.zoom + (tz - cam.zoom) * (1 - Math.exp(-dt * 2.4));
     var tx = x + (look + cam.side) * vW / cam.zoom, ty = W.smooth(x) + (css.h / 2 - cam.feet) / SC / cam.zoom - 24 * ramp(x, 3680, 3860) * (1 - ramp(x, 4600, 4780));
     if (st.fly) ty += hero.lift * 0.35; if (s) ty += Math.max(0, s.y - W.smooth(s.x) - 60) * 0.35;
-    if (cam.snap) { cam.x = tx; cam.y = ty; cam.zoom = 1; cam.snap = false; } else { cam.x += (tx - cam.x) * (1 - Math.exp(-dt * (s ? 7 : 4.2))); cam.y += (ty - cam.y) * (1 - Math.exp(-dt * 4.2)); }
+    if (cam.snap) { cam.x = tx; cam.y = ty; cam.snap = false; } else { cam.x += (tx - cam.x) * (1 - Math.exp(-dt * (s ? 7 : 4.2))); cam.y += (ty - cam.y) * (1 - Math.exp(-dt * 4.2)); }
     cam.shake = Math.max(0, cam.shake - dt * 1.1); cam.sx = (Math.random() - 0.5) * cam.shake * 9; cam.sy = (Math.random() - 0.5) * cam.shake * 9;
     // particles
     for (i = parts.length - 1; i >= 0; i--) { var o = parts[i]; o.t += dt; if (o.t >= o.life) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; } if (o.t < 0) continue; if (o.drag) { var dr = Math.exp(-o.drag * dt); o.vx *= dr; o.vy *= dr; } o.vy += o.g * dt; o.x += o.vx * dt; o.y += o.vy * dt; }
@@ -324,7 +325,7 @@ var STAGE = (function () {
 
   var api = {
     init: init, resize: resize, step: step, render: function () { render(); if (ready && sh.m) sh.clear(); }, home: home, begin: begin, light: light, go: go, fall: fall, free: free, miss: miss, fizz: fizz, relight: relight, restore: restore, wait: wait,
-    set feet(v) { cam.feet = v; }, get feet() { return cam.feet; }, set side(v) { cam.side = v; }, set mode(v) { st.mode = v; }, get mode() { return st.mode; },
+    set feet(v) { cam.feet = v; }, get feet() { return cam.feet; }, set side(v) { cam.side = v; }, set room(v) { cam.room = v; }, set mode(v) { st.mode = v; }, get mode() { return st.mode; },
     /** How much of the torch is left, 1 to 0, and how far the dark has closed in. */
     burn: function (k) { st.fuel = k; st.want = Math.pow(1 - k, 1.25) * 0.92; }, calm: function () { st.want = 0; },
     pose: function (p) { hero.pose = p; }, hero: hero, cam: cam, state: st, onMouth: null, isReady: function () { return ready; },

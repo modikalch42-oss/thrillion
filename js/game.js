@@ -75,31 +75,42 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function num(n) { return Math.round(n).toLocaleString("en-GB"); }
   function fmt(m) { return num(m) + "\u00a0m"; }
-  function msg(text, cls) { var m = $("#msg"); m.textContent = text || ""; m.className = cls || ""; }
+  function msg(text, cls) { var m = $("#msg"); m.textContent = text || ""; m.className = cls || ""; fit(); }
   function noteOf(q, name) { var p = bankOf(q), e = p && T.byName(p, name); return e && e.note || ""; }
   function bankOf(q) { for (var i = 0; i < T.BANK.length; i++) if (T.BANK[i].q === q) return T.BANK[i]; return null; }
   function yesterday() { var d = new Date(); d.setDate(d.getDate() - 1); return T.today(d).key; }
   function played() { return (ls.get("thrillion:daily") || {})[day.key]; }
 
   /* ---------------------------------------------------------------- layout: where his feet stand on the screen */
-  var baseH = 0, baseW = 0;
+  var baseH = 0, baseW = 0, feet = 0;
+  /* A keyboard covers the page, shrinks it or pushes it up, depending on the device. So everything used while typing
+     is placed inside the strip that can really be seen, from t to b, measured down from the top of the page. */
   function layout(force) {
-    var w = window.innerWidth, h = window.innerHeight, vv = window.visualViewport;
-    var kb = vv ? Math.max(0, h - vv.height - vv.offsetTop) : 0; if (kb < 60) kb = 0;
-    // some keyboards shrink the page itself: keep drawing at full height rather than redrawing the scene smaller
-    if (document.activeElement === $("#ans") && baseH && h < baseH - 60 && !force) { document.body.classList.add("kb"); place(0, h, baseH - h); return; }
-    if (!vv || Math.abs(vv.scale - 1) < 0.05) { if (w !== baseW || h !== baseH || force) ST.resize(w, h); baseW = w; baseH = h; $("#stage").style.height = h + "px"; }
-    document.documentElement.style.setProperty("--kb", kb + "px"); document.body.classList.toggle("kb", kb > 0);
-    place(kb, h, 0);
+    var w = window.innerWidth, h = window.innerHeight, vv = window.visualViewport, flat = !vv || Math.abs(vv.scale - 1) < 0.05, t = 0, b = h;
+    if (vv && flat) { t = Math.max(0, vv.offsetTop); b = Math.min(h, t + vv.height); }
+    // when the page itself shrinks, keep drawing at full height rather than redrawing the scene smaller
+    var shrunk = document.activeElement === $("#ans") && w === baseW && h < baseH - 60 && !force;
+    if (flat && !shrunk) { if (w !== baseW || h !== baseH || force) { ST.resize(w, h); $("#stage").style.height = h + "px"; } baseW = w; baseH = h; }
+    var tall = b - t, kb = baseH - tall > 120, tight = tall < 360 && w >= 600, B = document.body.classList, R = document.documentElement.style;
+    R.setProperty("--vt", t + "px"); R.setProperty("--vb", b + "px"); B.toggle("kb", kb); B.toggle("tight", tight); B.toggle("tiny", tight && tall < 190);
+    fit(); place(t, b, h, kb, tight);
     if (window.scrollY) window.scrollTo(0, 0);
   }
-  function place(kb, h, extra) {
-    var f, wide = window.innerWidth >= 1000 && h >= 540; ST.side = 0;
-    if (g.phase === "title") f = h * (h < 560 ? 0.42 : 0.37);
-    else if (g.phase === "results") { f = wide ? h * 0.3 : h * 0.6; if (wide) ST.side = 0.21; }
-    else if (!$("#card").hidden) f = Math.min(h * 0.62, $("#card").offsetHeight + parseFloat(getComputedStyle($("#card")).bottom) + 24);
-    else f = Math.max(kb ? 0 : h * 0.2, h - $("#bar").getBoundingClientRect().top + 34);
-    ST.feet = f + extra;
+  /** Shrinks a long question until it clears the answer box. */
+  function fit() {
+    var q = $("#q"), size, end = $("#bar").offsetTop - 6; q.style.fontSize = "";
+    if ($("#ask").hidden || $("#bar").hidden) return;
+    size = parseFloat(getComputedStyle(q).fontSize);
+    while (size > 15 && $("#ask").getBoundingClientRect().bottom > end) q.style.fontSize = --size + "px";
+  }
+  function place(t, b, h, kb, tight) {
+    var c = $("#card"), bar = $("#bar"), w = window.innerWidth, wide = w >= 1000 && h >= 540, gone = baseH - h; ST.side = 0; ST.room = 0;
+    if (g.phase === "title") feet = h * (h < 560 ? 0.42 : 0.37) + gone;
+    else if (g.phase === "results") { feet = (wide ? h * 0.3 : h * 0.6) + gone; if (wide) ST.side = 0.21; }
+    else if (!c.hidden) feet = Math.min(h * 0.62, c.offsetHeight + parseFloat(getComputedStyle(c).bottom) + 24) + gone;
+    else if (!bar.hidden && tight) { feet = baseH - b + 16; ST.side = 0.37 - bar.offsetLeft * 0.6 / w; ST.room = b - t - 60; } // he stands beside the box, not behind it
+    else if (!bar.hidden) feet = Math.max(kb ? 0 : h * 0.2, baseH - bar.offsetTop + 34);
+    ST.feet = feet;
   }
   window.addEventListener("resize", function () { layout(); });
   if (window.visualViewport) { visualViewport.addEventListener("resize", function () { layout(); }); visualViewport.addEventListener("scroll", function () { layout(); }); }
@@ -174,8 +185,10 @@
     tries(); hud(); layout();
   }
   $("#ans").addEventListener("input", function () { AU.key(); });
-  $("#ans").addEventListener("focus", function () { AU.init(); setTimeout(layout, 300); });
-  $("#ans").addEventListener("blur", function () { setTimeout(layout, 120); });
+  // some browsers never say that the keyboard has finished moving, so look again
+  function settle() { [120, 350, 800].forEach(function (ms) { setTimeout(function () { layout(); }, ms); }); }
+  $("#ans").addEventListener("focus", function () { AU.init(); settle(); });
+  $("#ans").addEventListener("blur", settle);
   $("#bar").addEventListener("submit", function (e) { e.preventDefault(); submit(); });
 
   function submit() {
