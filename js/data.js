@@ -3,7 +3,7 @@
    - paper: P (philosophy of religion), E (religion and ethics), D (developments in Christian thought)
    - closed: 1 when the list of answers is short and complete (no hidden rare answers exist)
    - tiers: six strings, most common answers first. Answers are separated by ";" and
-     alternative spellings or names of one answer by "/".
+     alternative spellings or names of one answer by "/" (write "//" for a real slash).
    - wrong answers: "Name/alias:short reason" separated by ";" */
 var THR_BANK = [
 
@@ -519,14 +519,14 @@ var THR_BANK = [
   "Pope John Paul II/John Paul II/Mulieris Dignitatem;Phyllis Trible/Trible",
   "Elisabeth Schüssler Fiorenza/Schussler Fiorenza/Fiorenza;Daphne Hampson/Hampson;Sallie McFague/McFague",
   "Elizabeth Johnson;Delores Williams;Julian of Norwich;Letty Russell",
-  "Ivone Gebara/Gebara;Familiaris Consortio"]],
+  "Ivone Gebara/Gebara;Mercy Amba Oduyoye/Oduyoye/Mercy Oduyoye"]],
 
 ["D", 0, "Name a key term from gender and theology", [
   "Patriarchy;Feminist theology/Feminism",
   "Sophia/Wisdom;Androcentrism/Androcentric;God-talk",
   "Womanchurch/Women-Church;Imago Dei;Complementarity",
   "Unholy trinity;Exodus community;Kyriarchy",
-  "Beyond God the Father;Sexism and God-Talk;Gyn/Ecology/Gyn Ecology",
+  "Beyond God the Father;Sexism and God-Talk;Gyn//Ecology/Gyn Ecology",
   "Hermeneutic of suspicion;Christolatry;Mulieris Dignitatem"]],
 
 ["D", 0, "Name a woman who shaped theology or ethics", [
@@ -618,7 +618,221 @@ var THR_BANK = [
   "Catherine of Siena;Margery Kempe/Kempe;Bernard of Clairvaux",
   "Thomas Merton/Merton;Simone Weil;Pseudo-Dionysius/Dionysius",
   "Hadewijch;Mechthild of Magdeburg/Mechthild;Richard Rolle/Rolle"],
-  "Rumi:Rumi was a Sufi Muslim mystic, not a Christian one"]
+  "Rumi:Rumi was a Sufi Muslim mystic, not a Christian one"],
+
+/* ---------------------------------------------------------------- added in version 3. New questions go at the end:
+   the daily schedule up to day 22 deals from the first 77. */
+["P", 0, "Name an objection to the cosmological argument", [
+  "What caused God?/Who caused God/Who made God/What made God/Who created God;Infinite regress is possible/Infinite regress/Infinite chain/Infinite series/Regress",
+  "Fallacy of composition/Composition/Composition fallacy",
+  "Brute fact/The universe is just there/Just there/Universe is a brute fact/No explanation needed;Universe could be necessary/The universe itself is necessary/Universe is eternal/Eternal universe",
+  "Causation can't be observed/Constant conjunction/Habit/Habit of mind/Custom/We never see causation;No being is necessary/Necessary being is meaningless/Necessary being/Necessary existence is meaningless",
+  "Quantum events/Quantum physics/Quantum mechanics/Quantum theory;First cause need not be God/Not the God of theism/Not the Christian God/Not a personal God/Could be many gods",
+  "Quantifier shift fallacy/Quantifier shift/Birthday fallacy;Occam's razor/Ockham's razor/Simplicity;Oscillating universe/Cyclic universe/Big Crunch"]],
+
+["P", 0, "Name an objection to the ontological argument", [
+  "Existence is not a predicate/Not a predicate/Predicate/Not a real predicate/Existence isn't a predicate;Perfect island/Lost island/Gaunilo's island/Island/Greatest island",
+  "Defining God into existence/Define into existence/Can't define God into existence/Definition/Bare definition",
+  "Hundred thalers/100 thalers/Thalers/Coins/Hundred coins;Existence can't be proved a priori/A priori can't prove existence/A priori/Existence needs evidence",
+  "God's existence isn't self-evident/Not self-evident/Self-evident/We don't know God's essence/God's essence is unknown;Rejecting the triangle/Triangle/Reject the triangle/Reject subject and predicate",
+  "Greatest possible evil being/Evil God/Greatest evil/Devil/Perfect devil;Idea of God is incoherent/Incoherent/Incoherence/Attributes conflict",
+  "Existence is a second-order predicate/Second-order predicate/Second order;Gasking's parody/Gasking/Creator who doesn't exist;Reverse modal argument/Possible that God doesn't exist"]],
+
+["P", 0, "Name a challenge to religious experience as evidence for God", [
+  "Hallucination/Hallucinations/Hallucinating;Drugs or alcohol/Drugs/Alcohol/Drug use;Mental illness/Mental health/Psychosis/Schizophrenia",
+  "Wish fulfilment/Wishful thinking/Freud;It can't be verified/Verification/Unverifiable/Not verifiable/Can't be tested",
+  "Conflicting claims/Contradictory experiences/Conflicting religions/Different religions/Contradictions between religions;Epilepsy/Temporal lobe epilepsy/Temporal lobe",
+  "Mass hysteria/Crowd psychology/Group pressure/Peer pressure;Subjectivity/Subjective/Private/It's private/Personal",
+  "God helmet/Persinger/Magnetic fields;Neurotheology/Brain scans/Brain activity;Lying/Lies/Fraud/Dishonesty",
+  "Cultural conditioning/Upbringing/Culture/Cultural expectations;Description-related challenges/Description related;Subject-related challenges/Subject related;Object-related challenges/Object related"]],
+
+["P", 0, "Name an argument for the existence of God", [
+  "Ontological argument/Ontological;Cosmological argument/Cosmological/First cause/First cause argument;Design argument/Teleological argument/Teleological/Design/Watchmaker",
+  "Moral argument/Morality;Argument from religious experience/Religious experience",
+  "Kalam argument/Kalam/Kalam cosmological argument;Pascal's Wager/Wager/Pascal;Argument from miracles/Miracles/Miracle",
+  "Fine-tuning argument/Fine tuning;Anthropic principle/Anthropic argument/Anthropic;Argument from degree/Degree/Fourth Way/Degrees of perfection",
+  "Aesthetic argument/Beauty/Argument from beauty/Aesthetic;Argument from consciousness/Consciousness;Argument from contingency/Contingency/Third Way;Cumulative argument/Cumulative case/Cumulative",
+  "Argument from desire/Desire;Argument from reason/Reason;Common consent/Consensus gentium/Argument from common consent;Modal ontological argument/Modal argument/Modal"]],
+
+["P", 0, "Name a philosopher of ancient Greece or Rome", [
+  "Plato;Aristotle;Socrates",
+  "Pythagoras;Epicurus",
+  "Heraclitus;Parmenides;Cicero;Seneca",
+  "Zeno/Zeno of Citium/Zeno of Elea;Marcus Aurelius;Thales/Thales of Miletus;Democritus",
+  "Diogenes/Diogenes the Cynic/Diogenes of Sinope;Plotinus;Epictetus;Protagoras;Lucretius",
+  "Anaximander;Empedocles;Anaxagoras;Hypatia;Xenophanes;Gorgias"]],
+
+["P", 0, "Name one of Plato’s dialogues", [
+  "Republic/The Republic",
+  "Symposium/The Symposium;Apology/The Apology/Apology of Socrates",
+  "Phaedo;Meno;Phaedrus",
+  "Timaeus;Euthyphro;Crito",
+  "Gorgias;Laws/The Laws;Parmenides;Protagoras",
+  "Theaetetus;Sophist/The Sophist;Philebus;Cratylus;Ion;Critias;Statesman/The Statesman"],
+  "Nicomachean Ethics:Aristotle wrote that;Metaphysics:Aristotle wrote that;Politics:Aristotle wrote that;Poetics:Aristotle wrote that;Physics:Aristotle wrote that;De Anima:Aristotle wrote that;Memorabilia:Xenophon wrote that, not Plato"],
+
+["P", 0, "Name a work by Aristotle", [
+  "Nicomachean Ethics/Ethics",
+  "Metaphysics/The Metaphysics;Politics/The Politics",
+  "Poetics/The Poetics;Physics/The Physics",
+  "On the Soul/De Anima;Rhetoric/The Rhetoric/Art of Rhetoric",
+  "Categories/The Categories;Eudemian Ethics;Topics;Organon/The Organon",
+  "Prior Analytics;Posterior Analytics;On Interpretation/De Interpretatione;On the Heavens/De Caelo;History of Animals;Parts of Animals"],
+  "Republic/The Republic:Plato wrote that;Phaedo:Plato wrote that;Timaeus:Plato wrote that;Symposium:Plato wrote that;Laws:Plato wrote that;Meno:Plato wrote that"],
+
+["P", 0, "Name an image or thought experiment about mind, body or soul", [
+  "Ghost in the machine/Ghost;Prisoner in the body/Prison/Body as a prison",
+  "Replica/Hick's replica/John Smith/Replica theory;Evil demon/Evil genius/Demon/Malicious demon",
+  "Bat/What it is like to be a bat/Being a bat;University and its colleges/University/Colleges/Oxford colleges/Visitor to Oxford;Axe/Aristotle's axe",
+  "Zombies/Philosophical zombies/Zombie/Philosophical zombie;Mary's room/Mary/Black and white room/Mary the scientist;Wax/Wax and stamp/Stamp in wax/Seal in wax;Charioteer/Chariot/Chariot and horses",
+  "Chinese room;Team spirit/Cricket/Cricket match/Cricket and team spirit;Brain in a vat;Sailor in a ship/Pilot in a ship/Pilot",
+  "Prince and the cobbler/Prince and cobbler;Steam whistle/Whistle/Steam engine;Two clocks/Clocks;Ship of Theseus;Teletransporter/Teleporter;Slave boy/Meno's slave boy"]],
+
+["E", 1, "Name a cardinal or theological virtue", [
+  "Faith;Love/Charity/Caritas/Agape",
+  "Hope;Justice",
+  "Courage/Fortitude/Bravery",
+  "Temperance/Self-control/Moderation;Prudence/Practical wisdom/Wisdom"],
+  "Humility:Humility is a Christian virtue, but not one of the seven;Patience:Patience isn't one of the seven;Honesty:Honesty isn't one of the seven;Kindness:Kindness isn't one of the seven;Chastity:Chastity isn't one of the seven;Diligence:Diligence isn't one of the seven"],
+
+["E", 1, "Name one of Freud’s psychosexual stages", [
+  "Oral/Oral stage",
+  "Anal/Anal stage",
+  "Phallic/Phallic stage",
+  "Latency/Latent/Latency stage/Latency period/Latent stage;Genital/Genital stage"],
+  "Oedipal:The Oedipus complex happens during a stage, but isn't one itself;Oedipus complex:That happens during a stage, but isn't one itself;Superego:That's a part of the mind, not a stage;Ego:That's a part of the mind, not a stage;Id:That's a part of the mind, not a stage"],
+
+["E", 0, "Name an objection to utilitarianism", [
+  "Consequences can't be predicted/Unpredictable consequences/Consequences/Hard to predict consequences/Can't predict the future;Tyranny of the majority/Ignores minorities/Minorities/Majority/Minority rights",
+  "Happiness can't be measured/Can't measure happiness/Measuring pleasure/Incommensurability/Pleasure can't be measured;Swine ethic/Doctrine worthy of swine/Swine/Pig philosophy/Pigs",
+  "It justifies evil acts/Allows evil/Justifies cruelty/Ends justify the means/Allows torture;Punishing the innocent/Scapegoat/Scapegoating/Framing an innocent man/Injustice/Unjust",
+  "Too demanding/Demandingness/Demanding;Naturalistic fallacy/Is-ought gap/Is-ought problem;Experience machine/Nozick/Pleasure machine;Ignores special relationships/Family/Ignores family/Special relationships/Partiality",
+  "Jim and the Indians/Jim/Integrity/Bernard Williams;Ignores motives/Motives/Motive/Intention/Ignores intentions;Separateness of persons/Rawls;Higher pleasures are elitist/Elitism/Elitist",
+  "Utility monster;George the chemist/George;Rule worship;Repugnant conclusion/Parfit"]],
+
+["E", 0, "Name an objection to Kant’s ethics", [
+  "Conflicting duties/Clashing duties/Duties clash/Conflict of duties/Duties conflict;Ignores consequences/Consequences/Consequences matter",
+  "Murderer at the door/Axe murderer/Inquiring murderer/Lying to a murderer/Murderer;Too rigid/Inflexible/Rigid/Absolutist/No exceptions",
+  "Ignores emotion/Emotions/Cold/Lack of compassion/Unfeeling/Ignores feelings",
+  "It still needs God/Depends on God/God/Postulates/Highest good;Any maxim can be made to fit/Maxims can be tailored/Vague maxims/Maxims/Trivial maxims;Ignores character/Virtue/Character/Virtue ethics",
+  "Empty formalism/Empty/Hegel/Too abstract/Abstract;One thought too many/Bernard Williams/Williams;Animals are left out/Animals/Non-rational beings/Ignores animals",
+  "Free will is assumed/No free will/Determinism/Freedom is an illusion;Law without a law-giver/No law-giver/Anscombe;Prima facie duties fit better/Prima facie duties/Ross"]],
+
+["E", 0, "Name an example or image used by Kant", [
+  "Axe murderer/Murderer at the door/Inquiring murderer/Murderer;Lying promise/False promise/Borrowing money/Promise",
+  "Suicide;Shopkeeper/Honest shopkeeper/Grocer",
+  "Helping others/Beneficence/Charity/Refusing to help;Neglected talents/Wasting talents/Talents/Rusting talents",
+  "Jewel/Shining jewel;Starry heavens/Stars/Starry sky/Starry heavens above;Hundred thalers/Thalers/100 thalers/Coins",
+  "Unsympathetic philanthropist/Philanthropist/Man without sympathy;Gallows/Gallows man;Triangle",
+  "Crooked timber;Last murderer/Desert island/Island;Dove/Light dove;Copernicus/Copernican revolution"]],
+
+["E", 0, "Name an objection to natural law", [
+  "Too rigid/Inflexible/Rigid/Legalistic/Absolutist/Ignores the situation;Depends on God/Requires belief in God/God/Belief in God/Religious",
+  "Unfair to gay people/Homosexuality/Homophobic/Gay people;Naturalistic fallacy/Is-ought gap/Is-ought problem;Ignores consequences/Consequences",
+  "Cultures differ/Cultural relativism/Relativism/Culture/Cultural differences;Nature has no purpose/No purpose/Evolution/Darwin/No telos",
+  "Reason is corrupted by sin/Fallen reason/Barth/The Fall/Sin/Too optimistic about reason;Precepts can clash/Conflicting precepts/Clashing precepts/Conflicting duties",
+  "No fixed human nature/Kai Nielsen/Nielsen/Existentialism/Sartre;Sex isn't only for reproduction/Reproduction/Sex/Contraception",
+  "Proportionalism/Hoose/Bernard Hoose;Physicalism/Too focused on bodies/Biology;Double effect is an excuse/Double effect/Doctrine of double effect"]],
+
+["E", 0, "Name an objection to situation ethics", [
+  "Too subjective/Subjective/Subjectivity;Love is too vague/Vague/Love is vague/What is love",
+  "Consequences can't be predicted/Unpredictable consequences/Consequences/Can't predict the future;It could justify anything/Justifies anything/Justifies evil/Ends justify the means/Adultery",
+  "Ignores the Bible/Bible/Goes against the Bible/Biblical commands/Ten Commandments;People are selfish/Selfishness/Human nature/Original sin",
+  "Extreme cases/Rare cases/Hard cases make bad law/Unrealistic examples;We need rules/Rules/Law is needed/Rules protect us/No rules",
+  "It's just utilitarianism/Utilitarianism/Utilitarian/Collapses into utilitarianism;Asks too much of us/Too demanding/Demanding/Agape is too demanding",
+  "Condemned by the Pope/Pius XII/Pope Pius XII/Pope;William Barclay/Barclay;John Robinson/Robinson/Bishop Robinson/John A. T. Robinson"]],
+
+["E", 0, "Name a law, report or document used in applied ethics", [
+  "Suicide Act/Suicide Act 1961/1961 Suicide Act;Humanae Vitae",
+  "Equality Act/Equality Act 2010/2010 Equality Act;Marriage Act/Marriage (Same Sex Couples) Act/Same Sex Marriage Act/Same-sex Marriage Act 2013;Bible/The Bible",
+  "Sexual Offences Act/Sexual Offences Act 1967/1967 Sexual Offences Act;Evangelium Vitae;Wolfenden Report/Wolfenden",
+  "Public Interest Disclosure Act/PIDA/Whistleblowing Act;Modern Slavery Act/Modern Slavery Act 2015;Civil Partnership Act/Civil Partnerships Act;Hippocratic Oath",
+  "Bribery Act/Bribery Act 2010;Mental Capacity Act/Mental Capacity Act 2005;Persona Humana;Laudato Si;Companies Act/Companies Act 2006",
+  "Corporate Manslaughter Act/Corporate Manslaughter and Corporate Homicide Act;Declaration on Euthanasia/Iura et Bona/Jura et Bona;Living in Love and Faith;Samaritanus Bonus;Rerum Novarum"]],
+
+["E", 0, "Name a thinker used in business ethics", [
+  "Milton Friedman/Friedman;Immanuel Kant/Kant",
+  "Adam Smith/Smith;John Stuart Mill/Mill/J. S. Mill;Jeremy Bentham/Bentham",
+  "Karl Marx/Marx;Peter Singer/Singer",
+  "Robert Solomon/Solomon;R. Edward Freeman/Freeman/Edward Freeman/Ed Freeman;Anita Roddick/Roddick",
+  "Naomi Klein/Klein;Norman Bowie/Bowie;John Elkington/Elkington;Thomas Aquinas/Aquinas",
+  "Elaine Sternberg/Sternberg;Archie Carroll/Carroll;Andrew Crane/Crane/Crane and Matten/Dirk Matten/Matten;Thomas Donaldson/Donaldson"]],
+
+["E", 0, "Name a thinker used in sexual ethics", [
+  "Thomas Aquinas/Aquinas;Augustine/St Augustine",
+  "Paul/St Paul/Saint Paul;Immanuel Kant/Kant;John Stuart Mill/Mill/J. S. Mill",
+  "Joseph Fletcher/Fletcher;Pope John Paul II/John Paul II;Pope Paul VI/Paul VI;Jeremy Bentham/Bentham",
+  "Sigmund Freud/Freud;Peter Singer/Singer;Michel Foucault/Foucault;Pope Francis/Francis",
+  "Margaret Farley/Farley;Gareth Moore/Moore;Jack Dominian/Dominian;Simone de Beauvoir/De Beauvoir/Beauvoir",
+  "Rowan Williams/Williams;Adrian Thatcher/Thatcher;Roger Scruton/Scruton;Thomas Nagel/Nagel;Elizabeth Anscombe/Anscombe"]],
+
+["D", 0, "Name an event in the life of Jesus", [
+  "Birth/Nativity/Birth in Bethlehem;Crucifixion/Death/Death on the cross;Resurrection",
+  "Last Supper;Baptism/Baptism in the Jordan",
+  "Temptation in the wilderness/Temptation/Temptations/Wilderness;Palm Sunday/Entry into Jerusalem/Triumphal entry;Ascension",
+  "Transfiguration;Cleansing of the Temple/Cleansing the Temple/Turning the tables/Overturning the tables;Betrayal by Judas/Betrayal/Judas' kiss;Sermon on the Mount",
+  "Agony in Gethsemane/Gethsemane/Garden of Gethsemane;Trial before Pilate/Trial/Pilate;Calling of the disciples/Call of the disciples/Calling the disciples;Washing the disciples' feet/Foot washing/Washing feet",
+  "Flight to Egypt/Escape to Egypt/Egypt;Presentation in the Temple/Presentation;Boy Jesus in the Temple/Lost in the Temple/Found in the Temple;Peter's confession/Caesarea Philippi;Road to Emmaus/Emmaus;Annunciation"]],
+
+["D", 0, "Name a miracle of Jesus", [
+  "Water into wine/Wedding at Cana/Cana/Turning water into wine;Walking on water;Feeding the five thousand/Feeding of the five thousand/Feeding the 5000/Loaves and fishes",
+  "Raising of Lazarus/Lazarus/Raising Lazarus;Healing the blind/Blind man/Bartimaeus/Healing a blind man/Blind Bartimaeus",
+  "Calming the storm/Stilling the storm/Storm;Healing the paralysed man/Paralysed man/Paralytic/Man lowered through the roof;Healing a leper/Leper/Lepers/Ten lepers",
+  "Jairus' daughter/Raising of Jairus' daughter/Jairus;Miraculous catch of fish/Catch of fish/Great catch;Legion/Gerasene demoniac/Demoniac/Demons into pigs/Pigs;Centurion's servant/Centurion",
+  "Woman with a haemorrhage/Bleeding woman/Woman who touched his cloak/Haemorrhage;Man with the withered hand/Withered hand;Widow's son at Nain/Widow of Nain/Nain;Cursing the fig tree/Fig tree",
+  "Syrophoenician woman's daughter/Syrophoenician woman/Canaanite woman;High priest's servant's ear/Malchus/Healing the ear/Ear;Coin in the fish's mouth/Coin in a fish/Coin;Pool of Bethesda/Bethesda;Feeding the four thousand/Feeding the 4000"]],
+
+["D", 1, "Name one of the Ten Commandments", [
+  "Do not murder/Do not kill/Thou shalt not kill/Murder/Kill/You shall not murder/No killing;Do not steal/Thou shalt not steal/Steal/Stealing/Theft/You shall not steal",
+  "Do not commit adultery/Adultery/Thou shalt not commit adultery/You shall not commit adultery;Honour your father and mother/Honour your parents/Honour thy father and mother/Parents/Respect your parents",
+  "No other gods/Have no other gods/One God/You shall have no other gods before me/No other gods before me;Keep the Sabbath/Sabbath/Remember the Sabbath day/Keep the Sabbath holy/Remember the Sabbath;Do not covet/Coveting/Covet/Thou shalt not covet/You shall not covet",
+  "Do not lie/Bear false witness/False witness/Do not bear false witness/Lying/Lie;No idols/Idols/Idolatry/Graven images/No graven images/Do not worship idols;Do not misuse God's name/Lord's name in vain/Do not take the Lord's name in vain/God's name/Blasphemy"],
+  "Love your neighbour:That's from Leviticus 19, and Jesus' second great commandment;Love your enemies:That's from the Sermon on the Mount;Golden Rule:That's from the Sermon on the Mount;Turn the other cheek:That's from the Sermon on the Mount"],
+
+["D", 1, "Name a group Jesus calls blessed in the Beatitudes", [
+  "The meek/Meek;The poor in spirit/Poor in spirit/The poor/Poor",
+  "The peacemakers/Peacemakers;Those who mourn/Mourners/Mourn/The mourning",
+  "The merciful/Merciful;The pure in heart/Pure in heart/The pure/Pure",
+  "Those who hunger for righteousness/Hungry for righteousness/Hunger and thirst for righteousness/Hunger and thirst/The hungry;The persecuted/Persecuted/Those who are persecuted/Persecuted for righteousness"]],
+
+["D", 1, "Name one of the ‘I am’ sayings in John’s Gospel", [
+  "Bread of life/The bread of life/Bread/I am the bread of life;Light of the world/The light of the world/Light/I am the light of the world",
+  "Good shepherd/The good shepherd/Shepherd/I am the good shepherd",
+  "The way, the truth and the life/Way truth life/The way/The truth/I am the way the truth and the life;Resurrection and the life/The resurrection and the life/Resurrection/I am the resurrection and the life",
+  "The true vine/True vine/Vine/I am the vine/I am the true vine;The gate/The door/Gate/Door/Gate for the sheep/I am the gate/I am the door"],
+  "Before Abraham was, I am:That's in John 8, but it isn't one of the seven pictures;Son of God:Jesus isn't given that as an 'I am' saying;King of the Jews:That's Pilate's title for him, not an 'I am' saying;Alpha and Omega:That's from Revelation, not John's Gospel"],
+
+["D", 0, "Name a person or place in Bonhoeffer’s life", [
+  "Adolf Hitler/Hitler;Berlin",
+  "New York/Union Theological Seminary/Union Seminary/America;Flossenbürg/Flossenburg/Flossenbürg concentration camp;Finkenwalde",
+  "Karl Barth/Barth;Martin Niemöller/Niemoller/Niemoeller;Eberhard Bethge/Bethge",
+  "Tegel/Tegel Prison/Tegel Military Prison;Harlem/Abyssinian Baptist Church;George Bell/Bishop Bell/Bishop George Bell;Maria von Wedemeyer/Maria/Von Wedemeyer",
+  "Hans von Dohnanyi/Dohnanyi/Von Dohnanyi;Reinhold Niebuhr/Niebuhr;Breslau;Buchenwald;London/Sydenham",
+  "Admiral Canaris/Canaris/Wilhelm Canaris;Barcelona;Sabine/Sabine Leibholz/Sabine Bonhoeffer;Klaus Bonhoeffer/Klaus;Frank Fisher;Ettal/Ettal Abbey"]],
+
+["D", 0, "Name an early Christian heresy", [
+  "Arianism/Arian/Arians",
+  "Gnosticism/Gnostic/Gnostics;Pelagianism/Pelagian",
+  "Docetism/Docetic;Nestorianism/Nestorian",
+  "Adoptionism;Manichaeism/Manicheism/Manichees/Manicheanism;Modalism/Sabellianism",
+  "Marcionism/Marcion;Apollinarianism/Apollinarian;Donatism/Donatist/Donatists;Monophysitism/Eutychianism/Monophysite",
+  "Montanism/Montanist;Ebionism/Ebionites;Monothelitism;Patripassianism;Semi-Pelagianism"]],
+
+["D", 0, "Name a thinker on secularisation or religion in public life", [
+  "Richard Dawkins/Dawkins;Sigmund Freud/Freud",
+  "Christopher Hitchens/Hitchens;Karl Marx/Marx",
+  "Max Weber/Weber;Rowan Williams/Williams;Auguste Comte/Comte",
+  "Émile Durkheim/Durkheim/Emile Durkheim;Peter Berger/Berger;Charles Taylor/Taylor;A. C. Grayling/Grayling",
+  "Grace Davie/Davie;Bryan Wilson/Wilson;Steve Bruce/Bruce;Jürgen Habermas/Habermas/Jurgen Habermas;John Rawls/Rawls;Alister McGrath/McGrath",
+  "Andrew Copson/Copson;José Casanova/Casanova/Jose Casanova;Christopher Dawson/Dawson;Terry Eagleton/Eagleton;George Holyoake/Holyoake"]],
+
+["D", 0, "Name a woman in the Bible", [
+  "Mary/Virgin Mary/Mary mother of Jesus;Eve",
+  "Mary Magdalene/Magdalene;Ruth;Sarah/Sarai",
+  "Martha;Esther;Mary of Bethany;Elizabeth",
+  "Delilah;Rachel;Rebekah/Rebecca;Leah;Miriam",
+  "Hagar;Deborah;Bathsheba;Samaritan woman/Woman at the well;Phoebe;Naomi;Hannah;Rahab",
+  "Junia;Priscilla/Prisca;Jephthah's daughter;Tamar;Huldah;Lydia;Jael"]]
 
 ];
 

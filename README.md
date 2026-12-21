@@ -1,8 +1,8 @@
 # Thrillion
 
-A daily trivia game for OCR A-level Religious Studies (H573). Each run asks seven "Name a…" questions from philosophy of religion, ethics and developments in Christian thought. You have 25 seconds and three tries for each one, and the rarer your correct answer, the more it scores.
+A daily trivia game for OCR A-level Religious Studies (H573). Each run asks seven "Name a…" questions from philosophy of religion, ethics and developments in Christian thought. You have 25 seconds and three tries for each. The rarer your correct answer, the more it scores.
 
-The scoring is drawn as Plato's cave. A freed prisoner starts beside the fire and the wall of shadows, and every right answer is thrown ahead of him with his torch; he walks to wherever it lands. One point is ten metres. The cave mouth is at 6,600 m, so a run of rarest answers brings him out into the sun.
+The score is a journey out of Plato's cave, drawn as a paper-cut shadow theatre. A freed prisoner starts beside the fire. Every right answer is a light thrown ahead of him, and he goes to wherever it lands. One point is ten metres, and the cave mouth is at 3,000 m. Past it he meets things in the order Plato gives in *Republic* 516: shadows, reflections, the things themselves, the stars, and last the sun. Everyone is a dark silhouette in the cave and gains colour outside.
 
 | Tier | Points | Distance |
 | --- | --- | --- |
@@ -15,34 +15,47 @@ The scoring is drawn as Plato's cave. A freed prisoner starts beside the fire an
 
 "Too Clever" is for the clever picks that lots of players think of.
 
-There are two modes. **Daily** gives everyone the same seven questions each day (day 1 was 1 December 2026), and **Unlimited** deals a random set from all three papers or from the one you're revising. After a run, each question opens to show every accepted answer by tier, which makes the results screen a revision list. Results, stats, your streak, your best score and the sound setting are kept in the browser's local storage.
+## What's in it
 
-Along the way the cave changes: the fire and the wall of shadows, the steep ascent, a crystal grotto, a still lake crossed by a bridge, a wood of glowing mushrooms, a hall of statues of the objects from the shadow play, then the daylight near the mouth. The prisoner's torch burns down with the clock and goes out if time runs out. Every Rare answer or better frees one of the four prisoners by the fire, who then follows him out, and every right answer you give is kept in your Library.
+- **Notes.** Every answer in the bank has one line on why it's right: who argued it, where, and what they said. It shows when you get an answer, when you miss, in the results and in the Library.
+- **Leap of faith.** Once a run, after a right answer, you can name a second one in 15 seconds. If it's right, both count. If not, you lose the first.
+- **Daily.** Everyone gets the same seven questions each day. Day 1 was 1 December 2026.
+- **Practise.** A random seven from all three papers, from one paper, or from the questions you've scored lowest on.
+- **Challenge links.** After a practice run you can send a link with the same seven questions and your distance to beat.
+- **Library and stats.** The Library keeps every answer you've found. Stats show where your days ended, your tiers and your weakest questions.
+
+Results, streak, Library and settings are kept in the browser's local storage. Saves from earlier versions carry over.
 
 ## Running it
 
-It is a static site with no build step. Serve the folder with any static server and open it:
+It's a static site with no build step:
 
 ```
-npx serve .
+npm start
 ```
 
-Opening `index.html` straight from disk also works, apart from the AI judge. The game needs WebGL 2, which every current browser has.
+Then open http://localhost:8765. Any other static server works too. Without WebGL 2 the game still plays, but over a plain background.
 
-`?test=1` shortens every pause, which helps when checking a full run.
+`?test=1` shortens pauses, and `?ai=1` turns the AI judge on when running locally with `vercel dev`.
 
-## How it is made
+## How it's made
 
 | File | What it does |
 | --- | --- |
-| `js/data.js` | The question bank: one line per question, answers grouped by tier, plus common wrong answers with a short reason |
-| `js/engine.js` | Answer matching (spelling slips, other names, "which one?" for ambiguous names), the daily schedule and the AI prompt. Runs in the browser and in Node |
-| `js/art.js` | Draws every sprite in code into one texture: the prisoner, puppets, fire, plants, icons and the pixel font |
-| `js/world.js` | Builds the cave as height maps for five parallax layers, and places props and lights along the way |
-| `js/gfx.js` | The WebGL 2 renderer: stepped three-tone lighting, light shafts and glows, drawn at low resolution and scaled up with crisp pixels |
-| `js/audio.js` | Sound effects and the background tune, synthesised live with Web Audio |
-| `js/game.js` | The game itself: questions, timer, flights, camera, results and sharing |
+| `js/data.js` | The question bank: answers grouped by tier, plus common wrong answers with a reason |
+| `js/notes.js` | The one-line note for every answer |
+| `js/engine.js` | Answer matching, the daily schedule, scoring, challenge links and the AI prompt. Runs in the browser and in Node |
+| `js/gl.js` | The WebGL 2 renderer: flat shapes with rim light, glow, light shafts, fog and water |
+| `js/shapes.js` | The paper shapes: rocks, plants, buildings and the puppets carried past the fire |
+| `js/people.js` | The prisoners: jointed puppets with cloth cloaks |
+| `js/world.js` | The way from the fire to the sun: ground, layers, props, lights and the colour of the air |
+| `js/stage.js` | Runs the scene: walking, flights, lamps, followers and the camera |
+| `js/map.js` | The map in the results, and the picture you can save |
+| `js/audio.js` | The lyre, effects, cave echo and background sound, all synthesised live |
+| `js/game.js` | The game itself: questions, clock, cards, results, sheets and sharing |
 | `api/judge.js` | The AI judge, a Vercel serverless function |
+
+The fonts are Laila and Alegreya Sans, both under the SIL Open Font License. The licences are in `fonts/`.
 
 ### Adding questions
 
@@ -52,25 +65,28 @@ Each entry in `js/data.js` is:
 ["P", 0, "Name a ...", ["tier 0", "tier 1", "tier 2", "tier 3", "tier 4", "tier 5"], "wrong answers"]
 ```
 
-The first field is the paper (P, E or D) and the second is 1 for short-list questions such as "Name one of Aristotle's four causes", which only come up every other day. Inside a tier, separate answers with `;` and other names for the same answer with `/`, for example `Thomas Aquinas/Aquinas/St Thomas`. Wrong answers are written as `Name/other name:reason;...`.
+The first field is the paper (P, E or D). The second is 1 for short lists such as "Name one of Aristotle's four causes", which only come up every other day. Inside a tier, separate answers with `;` and other names for the same answer with `/`, for example `Thomas Aquinas/Aquinas/St Thomas`. Write `//` for a real slash. Wrong answers are `Name/other name:reason;...`.
 
-Run the tests after editing:
+**Add new questions at the end of the list.** Days 1 to 22 were dealt from the first 77 questions, and a test checks that they never change. Adding questions later does reshuffle the days from 23 on.
+
+Then give each answer a note in `js/notes.js`, under the exact question text:
 
 ```
-npm test
+# Name a critic of the design argument
+David Hume | Dialogues (1779): the world is not much like a machine...
 ```
 
-They check that every spelling resolves to its own answer, that wrong answers give their reason, and that the daily schedule stays varied.
+Run `npm test` after editing. It checks that every spelling leads to its own answer, that every answer has a note, that wrong answers give their reason, and that the scoring, links and daily schedule work.
 
 ## The AI judge
 
-When an answer is not in the bank, the game can ask Claude whether it is right and how rare it is. On the deployed site this goes through `api/judge.js`, which needs one environment variable in the Vercel project settings:
+When an answer isn't in the bank, the game can ask Claude whether it's right and how rare it is. On the deployed site this goes through `api/judge.js`, which needs one environment variable in the Vercel project settings:
 
 - `ANTHROPIC_API_KEY`: your key. It must only ever live in Vercel's environment variables, never in the client code.
 - `THRILLION_MODEL` (optional): the model to use. The default is `claude-haiku-5-5`.
 
-Without the key the endpoint answers 503 and the game quietly sticks to its own bank. Verdicts are cached in each player's browser, so the same answer is only judged once.
+Without the key the endpoint answers 503 and the game sticks to its own bank. Verdicts are cached in each player's browser, so the same answer is only judged once.
 
 ## Deploying
 
-Pushing to `main` updates both sites: GitHub Pages serves the static game, and Vercel serves the game plus the judge.
+Pushing to `main` updates both sites. GitHub Pages serves the static game, and Vercel serves the game plus the judge.

@@ -1,11 +1,12 @@
 {
   "name": "thrillion",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "A daily A-level Religious Studies trivia game where rarer correct answers carry you further out of Plato's cave.",
   "engines": { "node": ">=18" },
   "scripts": {
     "test": "node tests/engine.test.js && node tests/judge.test.js",
+    "start": "python3 tools/serve.py . 8765",
     "dev": "vercel dev"
   },
   "dependencies": {

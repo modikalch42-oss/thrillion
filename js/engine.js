@@ -4,10 +4,11 @@
 (function (root, factory) {
   var isNode = typeof module !== "undefined" && module.exports;
   var bank = isNode ? require("./data.js") : root.THR_BANK;
-  var api = factory(bank);
+  var notes = isNode ? require("./notes.js") : root.THR_NOTES;
+  var api = factory(bank, notes || "");
   if (isNode) module.exports = api;
   else root.THR = api;
-}(typeof self !== "undefined" ? self : this, function (RAW) {
+}(typeof self !== "undefined" ? self : this, function (RAW, NOTES) {
   "use strict";
 
   var TIERS = [
@@ -18,10 +19,11 @@
     { n: "Illumination", p: 85, c: "#bc9cff", sq: "🟪" },
     { n: "One in a Thrillion", p: 100, c: "#ffd76e", sq: "🟨" }
   ];
-  var MOUTH = 6600;
+  var MOUTH = 3000;
   var RUN = 7;
   var SECONDS = 25;
   var STRIKES = 3;
+  var LEAP_SECONDS = 15;
 
   /* ---------------------------------------------------------------- normalising */
   var FILL = { the: 1, a: 1, an: 1, of: 1, saint: 1, st: 1 };
@@ -77,7 +79,8 @@
     raw[3].forEach(function (s, t) {
       if (!s) return;
       s.split(";").forEach(function (entry) {
-        var al = entry.split("/").map(function (x) { return x.trim(); }).filter(Boolean);
+        // "//" is a real slash inside a name, as in Gyn//Ecology
+        var al = entry.replace(/\/\//g, "\u0001").split("/").map(function (x) { return x.replace(/\u0001/g, "/").trim(); }).filter(Boolean);
         if (al.length) E.push({ name: al[0], t: t, al: al, k: al.map(key) });
       });
     });
@@ -94,6 +97,21 @@
   }
 
   var BANK = RAW.map(compile);
+
+  /* Notes: a line on why each answer is right. A "# question" line, then "answer | note" lines. */
+  (function () {
+    var here = null, byQ = {};
+    BANK.forEach(function (p) { byQ[p.q] = p; });
+    String(NOTES).split("\n").forEach(function (l) {
+      l = l.trim();
+      if (!l) return;
+      if (l[0] === "#") { here = byQ[l.slice(1).trim()] || null; return; }
+      var at = l.indexOf("|");
+      if (!here || at < 0) return;
+      var name = l.slice(0, at).trim();
+      here.E.forEach(function (e) { if (!e.bad && e.name === name) e.note = l.slice(at + 1).trim(); });
+    });
+  })();
 
   /* ---------------------------------------------------------------- matching */
   function wordHit(a, b) {
@@ -314,8 +332,15 @@
   }
 
   var MIX = { P: 3, E: 2, D: 2 };
-  var OPEN = { P: [], E: [], D: [] }, CLOSED = [];
-  BANK.forEach(function (p) { if (p.closed) CLOSED.push(p.id); else OPEN[p.area].push(p.id); });
+  /* The bank grew after the first weeks. Days before NEW_FROM keep dealing from the first 77
+     questions, so nobody's daily run changes under them; from then on the whole bank is used. */
+  var OLD_BANK = 77, NEW_FROM = 23;
+  function pools(size) {
+    var o = { P: [], E: [], D: [], closed: [] };
+    BANK.slice(0, size).forEach(function (p) { if (p.closed) o.closed.push(p.id); else o[p.area].push(p.id); });
+    return o;
+  }
+  var OLD = pools(OLD_BANK), OPEN = pools(BANK.length), CLOSED = OPEN.closed;
   var decks = {};
 
   /** One shuffled pass through a pool. Each pass is kept apart from the end of the
@@ -333,6 +358,11 @@
         }
       }
     }
+    // the first pass through the bigger bank leaves whatever the old schedule has just used until last
+    if (cycle === 0 && name.indexOf("b:") === 0) {
+      var just = [], n; for (n = NEW_FROM - 9; n < NEW_FROM; n++) just = just.concat(pickDaily(n));
+      d = d.filter(function (q) { return just.indexOf(q) < 0; }).concat(d.filter(function (q) { return just.indexOf(q) >= 0; }));
+    }
     decks[id] = d;
     return d;
   }
@@ -342,24 +372,25 @@
   }
 
   /** The short complete-list prompt for a day, or -1. They come every other day. */
-  function closedFor(no) {
-    if (no % 2 !== 0 || !CLOSED.length) return -1;
-    return slot("closed", CLOSED, no / 2 - 1);
+  function closedFor(no, set, tag, from) {
+    if (no % 2 !== 0 || !set.closed.length) return -1;
+    return slot(tag + "closed", set.closed, Math.floor((no - from) / 2));
   }
 
   /** Seven prompts for a daily number: 3 philosophy, 2 ethics, 2 Christian thought. */
   function pickDaily(no) {
     no = Math.max(1, no);
+    var fresh = no >= NEW_FROM, set = fresh ? OPEN : OLD, tag = fresh ? "b:" : "", from = fresh ? NEW_FROM : 2;
     var used = { P: 0, E: 0, D: 0 }, d, area;
-    for (d = 1; d < no; d++) {
-      var c = closedFor(d);
+    for (d = fresh ? NEW_FROM : 1; d < no; d++) {
+      var c = closedFor(d, set, tag, from);
       for (area in MIX) used[area] += MIX[area] - (c >= 0 && BANK[c].area === area ? 1 : 0);
     }
-    var chosen = [], cl = closedFor(no);
+    var chosen = [], cl = closedFor(no, set, tag, from);
     if (cl >= 0) chosen.push(cl);
     for (area in MIX) {
       var need = MIX[area] - (cl >= 0 && BANK[cl].area === area ? 1 : 0);
-      for (var k = 0; k < need; k++) chosen.push(slot(area, OPEN[area], used[area] + k));
+      for (var k = 0; k < need; k++) chosen.push(slot(tag + area, set[area], used[area] + k));
     }
     return shuffled(chosen, rng(hash("thrillion:order:" + no)));
   }
@@ -383,6 +414,44 @@
     return shuffled(chosen, r);
   }
 
+  /** Seven questions you have done worst on. `seen` maps a question to { n: times met, s: points averaged }.
+      Fewer than seven weak ones are made up with questions you have not met. */
+  function pickWeak(seed, seen) {
+    var r = rng(seed), weak = [], rest = [];
+    BANK.forEach(function (p) {
+      var s = seen && seen[p.q];
+      if (s && s.n && s.s < 45) weak.push([s.s + r() * 12, p.id]); else if (!s) rest.push(p.id); });
+    weak.sort(function (a, b) { return a[0] - b[0]; });
+    var ids = weak.slice(0, RUN).map(function (w) { return w[1]; });
+    ids = ids.concat(shuffled(rest, r).slice(0, RUN - ids.length));
+    for (var i = 0; ids.length < RUN && i < BANK.length; i++) if (ids.indexOf(i) < 0) ids.push(i);
+    return shuffled(ids, r);
+  }
+
+  /* ---------------------------------------------------------------- scoring
+     A result is { t: tier or -1, a: answer }. A leap of faith adds leap: { ok, t, a }: a second right
+     answer counts as well, and a miss loses the first one too. */
+  function points(r) {
+    if (r.t < 0 || (r.leap && !r.leap.ok)) return 0;
+    return TIERS[r.t].p + (r.leap ? TIERS[r.leap.t].p : 0);
+  }
+  function total(res) { return res.reduce(function (n, r) { return n + points(r); }, 0); }
+  function squares(res) {
+    return res.map(function (r) { return (r.t < 0 ? "⬛" : TIERS[r.t].sq) + (r.leap ? (r.leap.ok ? "↗" + TIERS[r.leap.t].sq : "↘️") : ""); }).join("");
+  }
+  function shareText(s, url) {
+    return "Thrillion " + (s.mode === "daily" ? "#" + s.no : "practice") + "\n" + squares(s.res) + "\n" +
+      s.score + " pts · " + (s.dist >= MOUTH ? "out of the cave, " : "") + place(s.dist).at + (url ? "\n" + url : "");
+  }
+  /** A run anyone can replay: the seed, the paper and the distance to beat, packed for a link. */
+  function challenge(s) { return (s.seed >>> 0).toString(36) + "." + (s.area || "A") + "." + Math.round(s.dist / 10).toString(36); }
+  function readChallenge(h) {
+    var m = /^([0-9a-z]{1,7})\.([APED])\.([0-9a-z]{1,3})$/.exec(String(h || ""));
+    if (!m) return null;
+    var seed = parseInt(m[1], 36), dist = parseInt(m[3], 36) * 10;
+    return seed <= 4294967295 && dist <= 8000 ? { seed: seed, area: m[2] === "A" ? "" : m[2], dist: dist } : null;
+  }
+
   /** A rare answer to show afterwards, picked from the rarest tier the prompt has. */
   function deepPick(p, r) {
     var rare = p.E.filter(function (e) { return !e.bad && e.t === p.top; });
@@ -392,23 +461,30 @@
   /** The three papers of OCR H573, as the game names them. */
   var AREAS = { P: "Philosophy of religion", E: "Religion and ethics", D: "Christian thought" };
 
-  var ZONES = [
-    [300, "still beside the fire"],
-    [2000, "on the steep, rough ascent"],
-    [5000, "deep in the dark passage"],
-    [6600, "where daylight leaks in"],
-    [1e9, "out in the full light of the sun"]
+  /* The places on the way, in the order the prisoner sees things in Republic 514a to 516b.
+     end: where the place stops; name: on the map; at: "you finished ..."; text: what happens there. */
+  var PLACES = [
+    { end: 300, name: "The fire", at: "still beside the fire", ref: "Republic 514a–515b", text: "The prisoners take the shadows on the wall for the whole of reality, because shadows are all they have ever seen." },
+    { end: 1200, name: "The ascent", at: "on the steep ascent", ref: "Republic 515e", text: "The freed prisoner has to be dragged up the rough, steep way, and resents every step of it." },
+    { end: 2200, name: "The dark", at: "deep in the dark", ref: "", text: "Plato skips this stretch. The fire is out of sight behind you, and the day is not in sight yet." },
+    { end: 3000, name: "First daylight", at: "within sight of daylight", ref: "Republic 516a", text: "His eyes are so full of the glare that at first he cannot see one of the things he is told are real." },
+    { end: 3800, name: "Shadows", at: "among the shadows of trees", ref: "Republic 516a", text: "Outside, the easiest things to look at are still shadows. This time they are shadows of real things." },
+    { end: 4720, name: "Reflections", at: "by the reflections in the water", ref: "Republic 516a", text: "Next he can bear to look at reflections of people and things in water." },
+    { end: 5700, name: "Real things", at: "among the things themselves", ref: "Republic 516a", text: "Then the things themselves: the real horse, ship and tree behind the shapes on the wall." },
+    { end: 6600, name: "The stars", at: "under the moon and stars", ref: "Republic 516a", text: "He looks at the night sky first, because starlight and moonlight are gentler than day." },
+    { end: 1e9, name: "The sun", at: "face to face with the sun", ref: "Republic 516b, 517b", text: "Last of all he sees the sun itself. For Plato it stands for the Form of the Good, which makes everything else knowable." }
   ];
-
-  function zone(m) {
-    for (var i = 0; i < ZONES.length; i++) if (m < ZONES[i][0]) return ZONES[i][1];
-    return ZONES[ZONES.length - 1][1];
+  function place(m) {
+    for (var i = 0; i < PLACES.length; i++) if (m < PLACES[i].end) return PLACES[i];
+    return PLACES[PLACES.length - 1];
   }
 
   return {
     TIERS: TIERS, BANK: BANK, MOUTH: MOUTH, RUN: RUN, SECONDS: SECONDS, STRIKES: STRIKES,
     key: key, lev: lev, match: match, judge: judge, byName: byName, aiPrompt: aiPrompt, vetAi: vetAi,
     rng: rng, hash: hash, shuffled: shuffled, today: today, pickDaily: pickDaily,
-    pickRandom: pickRandom, deepPick: deepPick, zone: zone, AREAS: AREAS, ZONES: ZONES
+    pickRandom: pickRandom, pickWeak: pickWeak, deepPick: deepPick, AREAS: AREAS, PLACES: PLACES, place: place,
+    LEAP_SECONDS: LEAP_SECONDS, points: points, total: total, squares: squares, shareText: shareText, challenge: challenge, readChallenge: readChallenge,
+    OLD_BANK: OLD_BANK, NEW_FROM: NEW_FROM
   };
 }));
